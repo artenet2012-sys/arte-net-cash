@@ -1,0 +1,2943 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Refined login and centered two-column main navigation */
+.lock{max-width:430px;padding:30px 28px;border-radius:22px;gap:12px}
+.login-mark{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:var(--accent-soft);font-size:30px}
+.login-sub{color:var(--muted);font-size:14px;margin-top:-6px}
+.desktop-pin{display:block;width:100%;height:58px;text-align:center;letter-spacing:7px;font-size:22px;font-weight:800;border:2px solid var(--accent);border-radius:13px;background:var(--surface2);direction:ltr}
+.desktop-pin::placeholder{letter-spacing:0;font-size:15px;font-weight:500;color:var(--muted)}
+.login-submit{width:100%}
+#nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,680px);margin:0 auto 22px;padding:8px 0 14px;overflow:visible}
+#nav .tab{min-height:64px;white-space:normal;border:1.5px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow);padding:12px 10px;font-size:15px;font-weight:800;color:var(--fg);transition:transform .15s,border-color .15s,box-shadow .15s}
+#nav .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent;box-shadow:0 7px 18px rgba(11,122,112,.2)}
+#nav .tab:active{transform:scale(.98)}
+@media(max-width:420px){#nav{gap:8px}#nav .tab{min-height:58px;padding:9px 6px;font-size:13px}}
+@media(pointer:fine){.lockwrap{min-height:78vh}.lock{max-width:440px;padding:34px}}
+
+/* Center-screen welcome message after successful login */
+.welcome-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,18,24,.58);backdrop-filter:blur(5px);animation:welcomeFade .22s ease-out}
+.welcome-card{position:relative;width:min(100%,390px);padding:30px 24px 24px;text-align:center;border:1px solid var(--line);border-radius:25px;background:var(--surface);box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;animation:welcomePop .28s ease-out}
+.welcome-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#e85d9e,#8b5cf6,#21b6a8)}
+.welcome-hearts{display:flex;justify-content:center;gap:18px;color:#e85d9e;font-size:23px;line-height:1;margin-bottom:8px}
+.welcome-hearts span:nth-child(2){font-size:30px;transform:translateY(-5px)}
+.welcome-icon{font-size:42px;margin:2px 0 8px}
+.welcome-card h2{font-size:25px;font-weight:800;color:var(--accent);margin-bottom:9px}
+.welcome-card p{font-size:17px;line-height:1.8;color:var(--fg)}
+.welcome-card p b{color:var(--accent)}
+.welcome-sparkle{margin-top:8px;color:var(--muted);font-size:14px}
+.welcome-close{width:100%;margin-top:20px;border-radius:12px}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+@keyframes welcomePop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-card{animation:none}}
+/* Requested transaction alignment and wallet-card refresh */
+#p-tx #txForm{text-align:center;align-items:stretch}
+#p-tx #txForm .tx-form-head{justify-content:center;flex-wrap:wrap}
+#p-tx #txForm label{text-align:center;align-items:stretch}
+#p-tx #txForm input,#p-tx #txForm select,#p-tx #txForm textarea{text-align:center}
+#p-tx #txForm .hint,#p-tx #txForm #kindHint,#p-tx #txForm .wallet-stat,
+#p-tx #txForm .wallet-summary,#p-tx #txForm .calc{text-align:center}
+#p-tx #txForm .row2{ text-align:center }
+#modalHost .calc{text-align:center;align-items:center}
+#modalHost .calc>div{ text-align:center }
+#modalHost .actions{justify-content:center}
+#modalHost .actions .grow{flex:0 1 230px;max-width:230px}
+#modalHost .actions .btn:not(.grow){min-width:92px}
+.wgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.wallet-card{display:flex;flex-direction:column;gap:13px;background:var(--surface);border:1px solid var(--line)}
+.wallet-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wallet-card-title{display:flex;align-items:center;gap:10px;min-width:0}
+.wallet-card-title>div{min-width:0}
+.wallet-card-title b{font-size:16px}
+.wallet-index{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:18px}
+.wallet-balance-box{padding:13px 15px;border-radius:13px;background:var(--accent-soft);border:1px solid var(--line);text-align:center}
+.wallet-balance-box .bal{font-size:25px;color:var(--accent);font-weight:850}
+.wallet-limits-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wallet-limit-box{min-width:0;padding:10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.wallet-limit-box .lim{gap:6px}
+.wallet-limit-box .lim .l{font-size:12px;flex-direction:column;gap:2px}
+.wallet-limit-box .lim .l span:last-child{font-weight:800}
+.wallet-limit-box .hint{font-size:11px}
+.wallet-limit-box .meter{height:7px}
+@media(max-width:420px){.wallet-limits-grid{gap:7px}.wallet-limit-box{padding:8px}.wallet-limit-box .lim .l{font-size:11px}}
+
+/* Desktop customer cards: fit three customers across without changing mobile layout */
+@media (min-width:521px){
+  .credit-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .credit-card{min-height:96px;padding:10px;gap:8px;border-radius:14px!important}
+  .credit-card .n{font-size:14px;line-height:1.45}
+  .credit-card .credit-amount{font-size:13px;padding:5px 8px;gap:4px}
+  .credit-card .credit-amount small{font-size:10px}
+}
+</style>
+<style id="desktop-customer-grid-fix">
+/* Final override: desktop customer cards must occupy one third of the row */
+@media screen and (min-width: 500px) {
+  #p-credit #creditBody .credit-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+  #p-credit #creditBody .credit-grid > .credit-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    padding: 9px !important;
+    gap: 7px !important;
+    border-radius: 13px !important;
+  }
+  #p-credit #creditBody .credit-card .n { font-size: 13px !important; }
+  #p-credit #creditBody .credit-card .credit-amount {
+    align-self: stretch !important;
+    justify-content: center !important;
+    padding: 5px 6px !important;
+    gap: 4px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  #p-credit #creditBody .credit-card .credit-amount small { font-size: 9px !important; }
+}
+</style>
+
+
+<style id="customer-summary-colors">
+/* Colors only for the three customer summary tiles */
+#creditTiles .customer-total-tile {
+  background: var(--t3) !important;
+  border-color: transparent !important;
+  color: var(--fg) !important;
+}
+#creditTiles .customer-owes-tile {
+  background: var(--t4) !important;
+  border-color: transparent !important;
+  color: var(--fg) !important;
+}
+#creditTiles .customer-credit-tile {
+  background: var(--t1) !important;
+  border-color: transparent !important;
+  color: var(--fg) !important;
+}
+</style>
+
+
+<style id="header-user-name-highlight">
+/* Highlight only the signed-in user's name; preserve the existing header layout. */
+.top #who {
+  color: #ffe08a !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+</style>
+
+
+<style id="wallet-quick-button-style">
+.top .top-actions{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  flex:0 0 auto !important;
+  margin-inline-start:auto !important;
+}
+.top .wallet-quick-btn{
+  width:48px;height:42px;min-width:48px;padding:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;border-radius:8px;
+}
+.top .wallet-quick-btn svg{width:24px;height:24px;display:block}
+.top .top-actions > .btn{flex:0 0 auto}
+</style>
+
+
+<style id="clear-staff-permissions-ui">
+/* Clear, separated permission groups with large, unmistakable toggle rows. */
+.modal:has(.staff-form){max-width:650px}
+.staff-form{gap:14px}
+.staff-form .permission-section{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.staff-form .access-section{
+  background:color-mix(in srgb,var(--accent) 5%,var(--surface));
+  border-inline-start:5px solid var(--accent);
+}
+.staff-form .display-section{
+  background:color-mix(in srgb,#d69b25 7%,var(--surface));
+  border-inline-start:5px solid #d69b25;
+}
+.staff-form .permission-heading{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:2px 2px 8px;
+  border-bottom:1px solid var(--line);
+}
+.staff-form .permission-heading b{font-size:17px;color:var(--fg)}
+.staff-form .permission-heading small,
+.staff-form .staff-owner-option small,
+.staff-form .staff-active-option small{
+  font-size:12px;line-height:1.6;color:var(--muted);font-weight:500
+}
+.staff-form .permission-list{display:grid;grid-template-columns:1fr;gap:8px}
+.staff-form .perm-option{
+  position:relative;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:54px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface);
+  color:var(--fg);
+  font-size:14px;
+  font-weight:650;
+  cursor:pointer;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.staff-form .perm-option:has(input:checked){
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.staff-form .perm-option input{
+  position:absolute;
+  opacity:0;
+  width:1px;height:1px;
+}
+.staff-form .perm-option i{
+  flex:0 0 42px;
+  width:42px;height:24px;
+  border-radius:99px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  position:relative;
+}
+.staff-form .perm-option i:after{
+  content:"";
+  position:absolute;
+  top:2px;right:2px;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:var(--muted);
+  transition:transform .18s,background .18s;
+}
+.staff-form .perm-option input:checked+i{background:var(--accent);border-color:var(--accent)}
+.staff-form .perm-option input:checked+i:after{background:#fff;transform:translateX(-18px)}
+.staff-form .perm-option input:focus-visible+i{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+.staff-form .staff-owner-option,
+.staff-form .staff-active-option{
+  display:flex;flex-direction:row;align-items:center;gap:12px;
+  padding:13px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--fg);font-size:14px
+}
+.staff-form .staff-owner-option{border-color:#d69b25;background:color-mix(in srgb,#d69b25 10%,var(--surface))}
+.staff-form .staff-owner-option input,
+.staff-form .staff-active-option input{width:22px;height:22px;flex:0 0 22px}
+.staff-form .staff-owner-option span,
+.staff-form .staff-active-option span{display:flex;flex-direction:column;gap:2px}
+@media(min-width:700px){
+  .staff-form .permission-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .staff-form .permission-section{padding:9px}
+  .staff-form .perm-option{min-height:50px;padding:8px;font-size:13px}
+}
+</style>
+
+
+<style id="header-lock-theme-icons">
+.top .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.top .header-icon-btn{
+  width:48px;height:42px;min-width:48px;padding:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:9px;line-height:1;
+}
+.top .header-icon-btn svg{width:23px;height:23px;display:block}
+.top .theme-toggle-btn{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+@media(max-width:420px){
+  .top .top-actions{gap:6px}
+  .top .header-icon-btn{width:43px;height:40px;min-width:43px}
+}
+</style>
+
+
+<style id="refined-navy-dark-theme">
+/* Deep navy dark mode inspired by the supplied reference: clear contrast, soft panels and restrained teal/blue accents. */
+:root[data-theme="dark"]{
+  --bg:#070b18;
+  --surface:#101a2e;
+  --surface2:#17243a;
+  --line:#273650;
+  --fg:#edf3ff;
+  --muted:#a5b3ca;
+  --accent:#19b6a4;
+  --accent-fg:#041a1b;
+  --accent-soft:#123b42;
+  --good:#39d99a;
+  --good-bg:#10392f;
+  --out:#9c9bff;
+  --out-bg:#28284f;
+  --warn:#f5c15c;
+  --warn-bg:#3a301c;
+  --bad:#ff7e8c;
+  --bad-bg:#40202d;
+  --g1:#087f82;
+  --g2:#4147b8;
+  --t1:#123c3a;
+  --t2:#29284f;
+  --t3:#3b321d;
+  --t4:#402331;
+  --shadow:0 8px 24px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#070b18;--surface:#101a2e;--surface2:#17243a;--line:#273650;
+    --fg:#edf3ff;--muted:#a5b3ca;
+    --accent:#19b6a4;--accent-fg:#041a1b;--accent-soft:#123b42;
+    --good:#39d99a;--good-bg:#10392f;--out:#9c9bff;--out-bg:#28284f;
+    --warn:#f5c15c;--warn-bg:#3a301c;--bad:#ff7e8c;--bad-bg:#40202d;
+    --g1:#087f82;--g2:#4147b8;
+    --t1:#123c3a;--t2:#29284f;--t3:#3b321d;--t4:#402331;
+    --shadow:0 8px 24px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root{background:var(--bg);color:var(--fg)}
+:root[data-theme="dark"] .top,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .tile,
+:root[data-theme="dark"] .table-wrap{
+  background-color:var(--surface);
+  border-color:var(--line);
+  color:var(--fg);
+  box-shadow:var(--shadow);
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{
+  background-color:#0b1426;
+  border-color:#30415c;
+  color:var(--fg);
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#8191aa}
+:root[data-theme="dark"] .btn:not(.primary):not(.danger),
+:root[data-theme="dark"] button:not(.primary):not(.danger){
+  color:var(--fg);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .top .theme-toggle-btn{
+  background:#17243a;
+  border-color:#3b5274;
+  color:#f6d77b;
+}
+:root[data-theme="dark"] .top #who{color:#f5d889!important}
+:root[data-theme="dark"] .progress,
+:root[data-theme="dark"] .bar{background:#1c2a40}
+</style>
+
+
+<style id="header-toolbar-order">
+.top .top-actions{
+  direction:rtl !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+}
+</style>
+
+<style id="offline-sync-ui">
+.sync-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-5px 0 14px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:12px}
+.sync-bar #syncStatus{min-width:0;line-height:1.6}
+.sync-bar .btn{white-space:nowrap}
+.sync-bar.offline{border-color:#d99a18;background:var(--warn-bg);color:var(--warn)}
+.sync-bar.pending{border-color:#d99a18}
+.sync-bar.synced{border-color:var(--good);color:var(--good)}
+</style>
+</head><body>
+<title>دفتر فودافون كاش</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cashier console. Top bar + tab strip, one working panel at a time. Dense tables, large touch targets for the tx form and PIN pad. */
+:root{
+  --bg:#eef5f6;--surface:#ffffff;--surface2:#e4eef0;--line:#d0e0e3;
+  --fg:#10252b;--muted:#4a656c;
+  --accent:#0e8a7e;--accent-fg:#ffffff;--accent-soft:#d6f1ed;
+  --good:#0d7a55;--good-bg:#d9f3e8;
+  --out:#5646d6;--out-bg:#e5e2fb;
+  --warn:#9a5700;--warn-bg:#fdefd0;
+  --bad:#c62f3a;--bad-bg:#fbe1e3;
+  --g1:#0b7a70;--g2:#4a3fc4;
+  --t1:#d9f3ee;--t2:#e5e2fb;--t3:#fdecd2;--t4:#fbe0e6;
+  --shadow:0 1px 2px rgba(16,37,43,.06),0 6px 20px rgba(16,37,43,.06);
+  --font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  --display:'Cairo','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1316;--surface:#122025;--surface2:#1a2c32;--line:#29434b;
+    --fg:#e8f3f4;--muted:#93adb3;
+    --accent:#2dd4bf;--accent-fg:#04201c;--accent-soft:#123a38;
+    --good:#5ee0a8;--good-bg:#0f3326;
+    --out:#a79cff;--out-bg:#28265f;
+    --warn:#f0b44d;--warn-bg:#33270e;
+    --bad:#ff8a92;--bad-bg:#3d1a1f;
+    --g1:#0b6b66;--g2:#3b3aa8;
+    --t1:#103a37;--t2:#25225a;--t3:#3a2b10;--t4:#3d1b27;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1316;--surface:#122025;--surface2:#1a2c32;--line:#29434b;
+  --fg:#e8f3f4;--muted:#93adb3;
+  --accent:#2dd4bf;--accent-fg:#04201c;--accent-soft:#123a38;
+  --good:#5ee0a8;--good-bg:#0f3326;
+  --out:#a79cff;--out-bg:#28265f;
+  --warn:#f0b44d;--warn-bg:#33270e;
+  --bad:#ff8a92;--bad-bg:#3d1a1f;
+  --g1:#0b6b66;--g2:#3b3aa8;
+  --t1:#103a37;--t2:#25225a;--t3:#3a2b10;--t4:#3d1b27;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1120px;margin:0 auto;padding-block:16px 48px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:22px;font-weight:800}
+h2{font-size:17px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{min-width:0}
+.brand h1{overflow-wrap:anywhere}
+
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar .grow{flex:1;min-width:200px}
+
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+input,select,textarea{
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;color:var(--fg);width:100%;min-width:0
+}
+input[type="checkbox"]{width:18px;height:18px;padding:0;accent-color:var(--accent)}
+.check{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:14px}
+.form{display:flex;flex-direction:column;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ltr{direction:ltr;text-align:right}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;min-height:40px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.small{padding:4px 10px;min-height:30px;font-size:13px}
+.btn.big{min-height:52px;font-size:17px}
+.btn:disabled{opacity:.55;cursor:default}
+
+.seg{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:10px}
+.seg button{flex:1;border:0;background:none;padding:10px 6px;border-radius:7px;font-weight:600;cursor:pointer;color:var(--muted);min-height:44px}
+.toolbar .seg{flex-wrap:wrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+
+.hint{font-size:13px;color:var(--muted)}
+.whint{font-size:13px;background:var(--surface2);border-radius:8px;padding:8px 10px;min-height:36px}
+.alert{border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.alert.bad{background:var(--bad-bg);color:var(--bad)}
+.alert.warn{background:var(--warn-bg);color:var(--warn)}
+.alert.good{background:var(--good-bg);color:var(--good)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .k{font-size:12.5px;color:var(--muted)}
+.tile .v{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.3}
+.tile.accent{background:var(--accent-soft);border-color:transparent}
+
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:12px;color:var(--muted);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.void td:not(.act){opacity:.5;text-decoration:line-through}
+.badge{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.badge.in{background:var(--good-bg);color:var(--good)}
+.badge.out{background:var(--out-bg);color:var(--out)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.mute{background:var(--surface2);color:var(--muted)}
+.empty{padding:24px 8px;text-align:center;color:var(--muted)}
+
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.wcard{display:flex;flex-direction:column;gap:12px}
+.wcard .bal{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.2}
+.wtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lim{display:flex;flex-direction:column;gap:3px}
+.lim .l{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.meter{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.meter.warn i{background:var(--warn)}
+.meter.bad i{background:var(--bad)}
+
+.list{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:right}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--surface2)}
+.item .n{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+.scrim{position:fixed;inset:0;background:rgba(10,14,26,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:50;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:100%;max-width:520px;margin-block:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mbody{padding:16px;display:flex;flex-direction:column;gap:12px}
+.icon{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .grow{flex:1}
+
+#toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:60}
+#toast div{background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;box-shadow:var(--shadow);max-width:90%}
+#toast div.bad{background:var(--bad);color:#fff}
+
+.lockwrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding-block:24px}
+.lock{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.dots{display:flex;gap:10px;height:16px;align-items:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;direction:ltr}
+.pad button{min-height:62px;font-size:22px;font-family:var(--display);font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--surface2);cursor:pointer}
+.pad button:active{background:var(--accent-soft)}
+.pad button.go{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-size:17px}
+.pad button.sm{font-size:15px}
+.err{color:var(--bad);min-height:24px;font-size:14px}
+.sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.center{max-width:460px;margin:12vh auto 0;text-align:center;display:flex;flex-direction:column;gap:10px}
+
+/* colour layer: gradient banner, pill tabs, tinted tiles */
+.top{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.top .muted{color:rgba(255,255,255,.82)}
+.top .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.38)}
+.top .btn:hover{background:rgba(255,255,255,.28)}
+.tabs{border-bottom:0;gap:6px;padding-bottom:6px}
+.tab{border:0;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:0;padding:8px 18px}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:none}
+.btn.primary,.pad button.go{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff}
+.tile:nth-child(4n+1){background:var(--t1);border-color:transparent}
+.tile:nth-child(4n+2){background:var(--t2);border-color:transparent}
+.tile:nth-child(4n+3){background:var(--t3);border-color:transparent}
+.tile:nth-child(4n+4){background:var(--t4);border-color:transparent}
+.tile.accent{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.tile.accent .k,.tile.accent .hint{color:rgba(255,255,255,.86)}
+.wcard .bal{color:var(--accent)}
+.meter i{background:linear-gradient(90deg,var(--accent),#3ac1d8)}
+.meter.warn i{background:var(--warn)}
+.meter.bad i{background:var(--bad)}
+.lockwrap{background:radial-gradient(70% 55% at 50% 0%,var(--t1),transparent)}
+.lock h1{color:var(--accent)}
+.pad button{background:var(--surface2)}
+.pad button:active{background:var(--accent-soft)}
+.seg button[aria-pressed="true"]{color:var(--accent)}
+
+/* Withdrawal/deposit buttons match the site's normal white buttons */
+#kindSeg{display:flex;gap:8px;background:transparent;padding:0;border-radius:0}
+#kindSeg button{flex:1;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);font-weight:600;cursor:pointer;box-shadow:none;transition:border-color .14s,color .14s,box-shadow .14s}
+#kindSeg button[aria-pressed="true"][data-v="withdraw"]{background:var(--surface)!important;color:#16834a!important;border:2px solid #16834a!important;box-shadow:0 0 0 2px rgba(22,131,74,.08)}
+#kindSeg button[aria-pressed="true"][data-v="deposit"]{background:var(--surface)!important;color:#c93642!important;border:2px solid #c93642!important;box-shadow:0 0 0 2px rgba(201,54,66,.08)}
+/* Wallet selector in the new-transaction form follows the selected operation. */
+#fWallet.wallet-withdraw{border:2px solid #16834a!important;color:#16834a!important;background:#eaf7ef!important;box-shadow:0 0 0 2px rgba(22,131,74,.07)}
+#fWallet.wallet-deposit{border:2px solid #c93642!important;color:#c93642!important;background:#fff0f1!important;box-shadow:0 0 0 2px rgba(201,54,66,.07)}
+#fWallet.wallet-withdraw:focus-visible{outline-color:#16834a}
+#fWallet.wallet-deposit:focus-visible{outline-color:#c93642}
+.logheadtools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.logsearch{display:flex;align-items:center;gap:4px;min-width:0}
+.logsearch input{width:150px;min-width:0;padding:8px 10px;font-size:13px}
+.searchbtn,.eye-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:9px;cursor:pointer}
+.searchbtn{width:38px;height:38px;flex:0 0 38px}
+.searchbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.eye-btn{width:32px;height:30px;padding:4px;color:var(--accent)}
+.eye-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logprefs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.logprefs-list label{display:flex;align-items:center;gap:7px}
+.receipt{display:flex;flex-direction:column;gap:8px}
+.ledger-receive{background:#16834a!important;border-color:#16834a!important;color:#fff!important}
+.ledger-pay{background:#c93642!important;border-color:#c93642!important;color:#fff!important}
+.credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.credit-card{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px;min-width:0;min-height:125px;text-align:right;padding:14px;background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.06))}
+.credit-card.owes-card{border:2px solid #c93642!important}
+.credit-card.credit-card-balance{border:2px solid #16834a!important}
+.credit-card.settled-card{border:1px solid var(--line)!important}
+.credit-tools{display:flex;flex-flow:row nowrap;align-items:flex-end;justify-content:stretch;gap:10px;width:100%}
+.credit-search{display:flex;flex:1 1 0;flex-direction:column;max-width:none;min-width:0;width:0}
+.credit-search input{display:block;width:100%;min-height:44px;height:44px;box-sizing:border-box}
+.credit-tools>[data-act="custNew"]{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;height:44px;min-height:44px;align-self:flex-end;white-space:nowrap;margin:0}
+.credit-balance-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.credit-balance-summary .credit-amount{color:#fff!important}
+.credit-balance-summary .credit-amount small{color:#fff!important}
+.credit-balance-summary .credit-amount.owes{border-color:#c93642!important}
+.credit-balance-summary .credit-amount.credit{border-color:#16834a!important}
+.credit-balance-summary .credit-balance-label{font-size:15px;font-weight:700;color:#fff}
+.credit-filter-row{display:flex;justify-content:flex-start;margin:4px 0 12px}
+.credit-filter-row label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.credit-filter-select{min-width:145px;padding:9px 30px 9px 10px;border:1.5px solid #2878cf;border-radius:10px;background:var(--card);color:var(--text);font-weight:700}
+@media(max-width:360px){.credit-grid{grid-template-columns:1fr}.credit-tools{flex-wrap:nowrap;gap:7px}.credit-search{flex:1 1 0;max-width:none;min-width:0}.credit-tools>[data-act="custNew"]{flex:0 0 auto;padding-inline:9px;font-size:13px}}
+.credit-card-main{min-width:0}
+.credit-card .n{white-space:normal;overflow-wrap:anywhere;color:var(--text);font-size:16px;font-weight:800}
+.credit-amount{align-self:flex-start;display:inline-flex;align-items:baseline;gap:6px;padding:6px 11px;border:1.5px solid currentColor;border-radius:10px;font-weight:800;background:transparent}
+.credit-amount small{font-size:11px;font-weight:600;color:inherit}
+.credit-amount.owes{color:#c93642!important;border-color:#c93642;background:transparent}
+.credit-amount.credit{color:#16834a!important;border-color:#16834a;background:transparent}
+.credit-amount.settled{color:var(--muted)!important;border-color:var(--line);background:transparent}
+@media(max-width:360px){.credit-grid{grid-template-columns:1fr}}
+.receiptline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
+@media(max-width:480px){.logheadtools{gap:5px}.logsearch input{width:112px}.logheadtools .btn{padding:7px 8px;font-size:12px}}
+
+
+.whint.wallet-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.whint.wallet-summary .wallet-stat{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
+.whint.wallet-summary .wallet-stat.balance{border-inline-start:4px solid var(--accent)}
+.whint.wallet-summary .wallet-stat.daily{border-inline-start:4px solid #d99a18}
+.whint.wallet-summary .wallet-stat.monthly{border-inline-start:4px solid #c93642}
+.wallet-stat .stat-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.wallet-stat .stat-value{font-size:15px;font-weight:800;color:var(--fg);overflow-wrap:anywhere}
+.wallet-stat .stat-sub{font-size:11px;color:var(--muted);margin-top:3px}
+@media(max-width:480px){.whint.wallet-summary{gap:5px}.whint.wallet-summary .wallet-stat{padding:8px 6px}.wallet-stat .stat-value{font-size:13px}}
+
+.wallet-identity{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;min-width:0}
+.wallet-info-chip{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 9px;border:2px solid var(--line);border-radius:8px;background:var(--surface);font-size:12px;min-width:0;width:max-content;max-width:100%}
+.wallet-info-chip span{font-size:10px;color:var(--muted);line-height:1.2}
+.wallet-info-chip b,.wallet-info-chip bdi{font-weight:800;overflow-wrap:anywhere}
+.wallet-identity.withdraw .wallet-info-chip{border-color:#16834a}
+.wallet-identity.deposit .wallet-info-chip{border-color:#c93642}
+.tx-form-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tx-form-head h2{margin:0}
+.tx-size-tools{display:none;gap:4px;padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:9px}
+.tx-size-tools button{border:1px solid transparent;background:var(--surface);color:var(--fg);border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}
+.tx-size-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:800}
+@media(min-width:821px){
+ .tx-size-tools{display:flex}
+ #txForm{margin-inline:auto;transition:max-width .18s ease}
+ #txForm.tx-size-small{max-width:520px}
+ #txForm.tx-size-medium{max-width:680px}
+ #txForm.tx-size-large{max-width:860px}
+}
+@media(max-width:820px){.tx-size-tools{display:none!important}}
+.wallet-meter{display:flex;flex-direction:column;gap:5px;padding:8px 10px;background:var(--surface2);border-radius:9px}
+.wallet-meter .meter-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.wallet-meter .meter-track{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.wallet-meter .meter-track i{display:block;height:100%;border-radius:99px;transition:width .25s ease}
+.wallet-meter .meter-number{font-size:13px;color:var(--muted);text-align:left;direction:ltr}
+.wallet-meter.green .meter-track i{background:#16834a}
+.wallet-meter.yellow .meter-track i{background:#d99a18}
+.wallet-meter.red .meter-track i{background:#c93642}
+.calc{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:2px;min-height:44px;justify-content:center}
+.calc .big{font-family:var(--display);font-weight:800;font-size:26px;color:var(--accent);line-height:1.3}
+.calc small{font-size:13px}
+.calc .neg{color:var(--bad)}
+.feeset{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.tierbox{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.tierhead,.tierrow{display:grid;grid-template-columns:.9fr .9fr 1.35fr .7fr 26px;gap:5px;align-items:center}
+.tierhead{font-size:12px;color:var(--muted);font-weight:700;text-align:center}
+.tierrow input,.tierrow select{min-width:0;padding:9px 5px;text-align:center;font-size:14px;border-radius:10px}
+.tierrow .tier-del{border:0;background:none;color:var(--bad);font-size:23px;padding:2px;min-height:38px}
+.tier-add{align-self:flex-start}
+.settingline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.settingline .desc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.switch{position:relative;display:inline-flex;flex:0 0 54px;width:54px;height:30px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span{position:absolute;inset:0;border-radius:99px;background:#77818a;transition:.2s;cursor:pointer}
+.switch span:before{content:"";position:absolute;width:22px;height:22px;top:4px;left:4px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:#7055e8}
+.switch input:checked+span:before{transform:translateX(24px)}
+.roundbox{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:520px){.tierhead,.tierrow{grid-template-columns:.85fr .85fr 1.25fr .65fr 22px;gap:3px}.tierrow input,.tierrow select{font-size:12px;padding:8px 2px}}
+
+@media (min-width:821px){
+  #p-tx>.cols{display:flex;flex-direction:column;align-items:center;gap:18px}
+  #p-tx>#cols{}
+  #txForm{width:min(100%,720px);margin-inline:auto}
+  #p-tx>.cols>.card:not(#txForm){width:100%;max-width:1040px;margin-inline:auto}
+}
+@media (max-width:820px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .row2{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .meter i{transition:width .3s ease}
+}
+</style>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+
+var $=function(s,r){return (r||document).querySelector(s)};
+
+var root=$('#root');
+function siteThemeDark(){
+  var saved='';
+  try{saved=localStorage.getItem('arte_cash_theme')||''}catch(e){}
+  if(saved==='dark')return true;
+  if(saved==='light')return false;
+  return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applySiteTheme(dark){
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  try{localStorage.setItem('arte_cash_theme',dark?'dark':'light')}catch(e){}
+  var b=$('[data-act="toggleTheme"]');
+  if(b){
+    b.innerHTML=dark
+      ?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    b.title=dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن';
+    b.setAttribute('aria-label',b.title);
+  }
+}
+function toggleSiteTheme(){applySiteTheme(!siteThemeDark())}
+// Restore the saved theme before the interface is rendered on every reload.
+document.documentElement.setAttribute('data-theme',siteThemeDark()?'dark':'light');
+
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fmt=function(n){return (Math.round((+n||0)*100)/100).toLocaleString('en-US')};
+var money=function(n){return '<span class="num">'+fmt(n)+'</span>'};
+var pad2=function(n){return String(n).padStart(2,'0')};
+var dayOf=function(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+var today=function(){return dayOf(new Date())};
+var hhmm=function(ts){var d=new Date(ts),h=d.getHours(),period=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad2(d.getMinutes())+' '+period};
+var dmy=function(day){var p=String(day).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:day};
+
+var KINDS={
+  withdraw:{label:'سحب',dir:'in',hint:''},
+  deposit:{label:'إيداع',dir:'out',hint:''},
+ };
+var PERMS=[
+  ['tx','تسجيل السحب والإيداع'],
+  ['credit','العملاء الآجل'],
+  ['reports','الأرصدة والليمت والتقارير'],
+  ['overrideLimit','السماح بتجاوز الليمت'],
+  ['deleteTx','حذف العمليات']
+];
+
+var S={
+  db:null,noDb:false,canWrite:true,timeout:false,loadError:'',
+  loaded:{shop:false,staff:false,wallets:false,customers:false,ledger:false,days:false},
+  shop:null,staff:{},wallets:{},customers:{},ledger:{},days:{},fees:{},feeManual:false,feesFilled:false,
+  tx:[],ws:{},cb:{},
+  me:null,screen:'',tab:'tx',kind:'withdraw',pay:'cash',sig:null,
+  range:'today',from:'',to:'',custQ:'',creditFilter:'all',showTxLog:false,
+  stmt:null,modalKind:'',fails:0,lockedUntil:0,busy:false,pendingTx:null,offlineMode:false,syncBusy:false,lastSync:0,pendingSync:0,logPrefs:{date:true,time:true,kind:true,wallet:true,amount:true,fee:true,net:true,customer:true,staff:true},logSearch:''
+};
+
+/* ---------- permissions ---------- */
+function can(p){
+  if(!S.me)return false;
+  var live=S.staff[S.me.id];
+  if(!live||live.active===false)return false;
+  return live.role==='owner'||!!(live.perms&&live.perms[p]===true);
+}
+function isOwner(){
+  if(!S.me)return false;
+  var live=S.staff[S.me.id];
+  return !!live&&live.active!==false&&live.role==='owner';
+}
+function staffUi(key,defaultValue){
+  if(isOwner())return true;
+  var me=S.me&&S.staff[S.me.id],ui=me&&me.ui||{};
+  return ui[key]===true;
+}
+
+/* ---------- hashing ---------- */
+function randHex(n){
+  var a=new Uint8Array(n);
+  if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a)}else{for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256)}
+  return Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('');
+}
+function fallbackHash(str){
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return 'f'+(h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');
+}
+async function hashPin(pin,salt){
+  var str=salt+':'+pin;
+  try{
+    if(window.crypto&&crypto.subtle){
+      var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+      return Array.prototype.map.call(new Uint8Array(d),function(b){return b.toString(16).padStart(2,'0')}).join('');
+    }
+  }catch(e){}
+  return fallbackHash(str);
+}
+async function pinTaken(pin,exceptId){
+  for(var id in S.staff){
+    if(id===exceptId)continue;
+    var s=S.staff[id];
+    if(await hashPin(pin,s.salt)===s.hash)return true;
+  }
+  return false;
+}
+
+/* ---------- derived data ---------- */
+function activeStaffOwners(map){
+  var n=0;for(var id in map){var s=map[id];if(s.active!==false&&s.role==='owner')n++}return n;
+}
+function recompute(){
+  var a=[];
+  for(var day in S.days){
+    var it=(S.days[day]||{}).items||{};
+    for(var id in it){if(it[id]&&it[id].void)continue;var t=Object.assign({},it[id]);t.id=id;t.day=day;a.push(t)}
+  }
+  a.sort(function(x,y){return (y.ts||0)-(x.ts||0)});
+  S.tx=a;
+  var td=today(),mo=td.slice(0,7),monthNet={};
+  S.ws={};
+  for(var w in S.wallets){S.ws[w]={bal:(+S.wallets[w].balance0||0)+(+S.wallets[w].balanceAdjust||0),dIn:0,dOut:0,mIn:0,mOut:0};monthNet[w]=0;}
+  S.cb={};
+  for(var c in S.customers)S.cb[c]=0;
+  a.forEach(function(t){
+    if(t.void)return;
+    var amt=+t.amount||0,st=S.ws[t.wallet];
+    if(st){
+      var inn=t.dir==='in';
+      st.bal+=inn?amt:-amt-(+t.tfee||0);
+      if(t.day===td){if(inn)st.dIn+=amt;else st.dOut+=amt}
+      if(String(t.day).slice(0,7)===mo){if(inn)st.mIn+=amt;else st.mOut+=amt;monthNet[t.wallet]+=(inn?amt:-amt-(+t.tfee||0));}
+    }
+    /* One deposit record can debit its source wallet and credit a matched internal wallet. */
+    if(t.transferTo&&S.ws[t.transferTo]){
+      var dst=S.ws[t.transferTo];
+      dst.bal+=amt;
+      if(t.day===td)dst.dIn+=amt;
+      if(String(t.day).slice(0,7)===mo){dst.mIn+=amt;monthNet[t.transferTo]+=amt;}
+    }
+    if(t.customer&&(t.customer in S.cb))S.cb[t.customer]+=amt+(+t.fee||0);
+  });
+  for(var l in S.ledger){
+    var e=S.ledger[l];
+    if(e.void||!(e.customer in S.cb))continue;
+    S.cb[e.customer]+=e.type==='debt'?(+e.amount||0):-(+e.amount||0);
+  }
+  /* The balance carried into this month consumes the monthly incoming limit.
+     Derive the opening balance from the current balance by removing this month's
+     transaction movement and this month's manual reconciliation exactly once. */
+  for(var wid in S.wallets){
+    var wa=S.wallets[wid].limitAdjustments||{},ws=S.ws[wid];
+    var currentMonthAdjustment=wa.month===mo?((+wa.monthIn||0)-(+wa.monthOut||0)):0;
+    var openingBalance=ws.bal-(+monthNet[wid]||0)-currentMonthAdjustment;
+    ws.mIn+=Math.max(0,openingBalance);
+    if(wa.day===td){ws.dIn+=(+wa.dayIn||0);ws.dOut+=(+wa.dayOut||0)}
+    if(wa.month===mo){ws.mIn+=(+wa.monthIn||0);ws.mOut+=(+wa.monthOut||0)}
+  }
+  if(S.me){
+    var me=S.staff[S.me.id];
+    if(!me||me.active===false){S.me=null}
+    else{S.me={id:S.me.id,name:me.name,role:me.role,perms:me.perms||{},ui:me.ui||{}}}
+  }
+}
+function walletList(activeOnly){
+  return Object.keys(S.wallets).filter(function(id){return !activeOnly||S.wallets[id].active!==false})
+    .map(function(id){return Object.assign({id:id},S.wallets[id])})
+    .sort(function(a,b){return String(a.name).localeCompare(String(b.name),'ar')});
+}
+function customerList(){
+  return Object.keys(S.customers).map(function(id){return Object.assign({id:id},S.customers[id])})
+    .sort(function(a,b){return String(a.name).localeCompare(String(b.name),'ar')});
+}
+function checkLimits(wid,dir,amount,extra){
+  var w=S.wallets[wid],st=S.ws[wid],p=[];
+  var lims=dir==='in'
+    ?[['dayIn',st.dIn,'الحد اليومي للوارد'],['monthIn',st.mIn,'الحد الشهري للوارد']]
+    :[['dayOut',st.dOut,'الحد اليومي للصادر'],['monthOut',st.mOut,'الحد الشهري للصادر']];
+  lims.forEach(function(x){
+    var L=+w[x[0]]||0;
+    if(L>0&&x[1]+amount>L)p.push(x[2]+': المتبقي '+fmt(Math.max(0,L-x[1]))+' ج.م بس');
+  });
+  if(dir==='out'&&st.bal-amount-(extra||0)<0)p.push('رصيد المحفظة مش كفاية (الرصيد '+fmt(st.bal)+' ج.م)');
+  return p;
+}
+
+/* ---------- commission tiers and rounding ---------- */
+function oldFeeToTiers(c){
+  if(!c)return [];
+  if(Array.isArray(c.tiers))return c.tiers;
+  if(c.rate!=null)return [{from:0,to:'',type:c.mode==='percent'?'percent':'per1000',value:+c.rate||0}];
+  return [];
+}
+function calcTierBase(tiers,amount){
+  if(!(amount>0)||!Array.isArray(tiers))return 0;
+  var t=tiers.find(function(x){
+    var from=Number(x.from)||0,to=(x.to===''||x.to==null)?Infinity:Number(x.to);
+    return amount>=from&&amount<=to;
+  });
+  if(!t)return 0;
+  var v=+t.value||0,kind=t.type||'fixed',fee=0;
+  if(kind==='per1000'){
+    /* Calculate proportionally per 1000, then round UP to the next multiple of 5. */
+    fee=Math.ceil(((amount*v/1000)-1e-9)/5)*5;
+  }
+  else if(kind==='percent')fee=amount*v/100; /* legacy saved settings only */
+  else fee=v;
+  return Math.round(fee*100)/100;
+}
+function roundCommission(value,settings){
+  var r=settings||{},enabled=!!r.enabled,step=Math.max(1,Math.min(4,parseInt(r.steps,10)||4));
+  if(!enabled||!(value>0))return Math.round(value*100)/100;
+  var rem=Math.round((value%5)*100)/100;
+  if(rem===0)return value;
+  var distance=5-rem;
+  if(distance<=step)return Math.ceil((value-1e-9)/5)*5;
+  return r.outside==='down'?Math.floor((value+1e-9)/5)*5:Math.round(value*100)/100;
+}
+function feeWith(c,round,gross){
+  if(!c||!(gross>0))return 0;
+  var f=calcTierBase(oldFeeToTiers(c),gross);
+  if(typeof round==='object')return roundCommission(f,round);
+  if(round==='up')f=Math.ceil(f-1e-9);
+  else if(round==='nearest')f=Math.round(f);
+  else f=Math.round(f*100)/100;
+  return f;
+}
+function calcFee(kind,gross){
+  var F=S.fees||{},c=F[kind];
+  if(!c||!(gross>0))return 0;
+  var f=calcTierBase(oldFeeToTiers(c),gross);
+  return roundCommission(f,F.rounding||{enabled:false});
+}
+function updateCalc(){
+  var box=$('#calcBox');if(!box)return;
+  var k=S.kind,K=KINDS[k],fee=$('#fFee'),amt=$('#fAmount');
+  fee.disabled=false;
+  fee.readOnly=!isOwner();
+  $('#amtLbl').textContent=k==='withdraw'?'المبلغ اللي وصل للمحفظة':(k==='deposit'?'المبلغ المرسل للعميل':'المبلغ');
+  $('#tfeeWrap').hidden=k!=='deposit';
+  var g=parseFloat(amt.value)||0;
+  if(!S.feeManual)fee.value=g>0?String(calcFee(k,g)):'';
+  var f=parseFloat(fee.value)||0;
+  if(!(g>0)){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  if(k==='deposit'){
+    var tf=parseFloat($('#fTfee').value)||0;
+    box.innerHTML='<div>تستلم من العميل</div><div class="big">'+money(g+f)+' <small>ج.م</small></div><div>منها عمولة المحل: <b>'+money(f)+'</b> ج.م</div>';
+    return;
+  }
+  var net=g-f;
+  box.innerHTML=net<=0
+    ?'<b class="neg">العمولة أكبر من المبلغ أو بتساويه.</b>'
+    :'<div>'+(k==='withdraw'?'العميل هياخد نقدي':'هيوصل محفظة العميل')+'</div><div class="big">'+money(net)+' <small>ج.م</small></div><div>عمولة المحل: <b>'+money(f)+'</b> ج.م</div>';
+}
+function readTierRows(kind){
+  var host=$('#'+kind+'Tiers'),rows=[];
+  if(!host)return rows;
+  Array.prototype.forEach.call(host.querySelectorAll('.tierrow'),function(row){
+    var from=row.querySelector('[data-field="from"]').value.trim();
+    var to=row.querySelector('[data-field="to"]').value.trim();
+    var type=row.querySelector('[data-field="type"]').value;
+    var value=row.querySelector('[data-field="value"]').value;
+    if(from===''&&to===''&&value==='')return;
+    rows.push({from:from===''?0:Number(from),to:to===''?'':Number(to),type:type,value:Number(value)||0});
+  });
+  return rows;
+}
+function validateTierRows(rows,label){
+  if(!rows.length)throw new Error('أضف شريحة واحدة على الأقل في '+label+'.');
+  rows.sort(function(a,b){return a.from-b.from});
+  for(var i=0;i<rows.length;i++){
+    var x=rows[i],to=x.to===''?Infinity:Number(x.to);
+    if(!Number.isFinite(x.from)||x.from<0||(x.to!==''&&(!Number.isFinite(to)||to<x.from))||!Number.isFinite(x.value)||x.value<0)
+      throw new Error('راجع حدود وقيمة شرائح '+label+'.');
+    if(i&&(rows[i-1].to===''||x.from<=Number(rows[i-1].to)))
+      throw new Error('فيه تداخل بين شرائح '+label+'.');
+  }
+  return rows;
+}
+function tierRowsHtml(kind,rows){
+  var h='';
+  (rows||[]).forEach(function(x){
+    h+='<div class="tierrow">'
+      +'<input type="number" min="0" step="1" data-field="from" aria-label="من" value="'+esc(x.from==null?0:x.from)+'">'
+      +'<input type="number" min="0" step="1" data-field="to" aria-label="إلى" placeholder="∞" value="'+esc(x.to==null?'':x.to)+'">'
+      +'<select data-field="type" aria-label="نوع العمولة">'
+      +'<option value="fixed" '+((x.type||'fixed')==='fixed'?'selected':'')+'>ثابت (ج.م)</option>'
+      +'<option value="per1000" '+(x.type==='per1000'?'selected':'')+'>على الألف (ج.م)</option></select>'
+      +'<input type="number" min="0" step="any" data-field="value" aria-label="القيمة" value="'+esc(x.value==null?0:x.value)+'">'
+      +'<button type="button" class="tier-del" data-act="removeFeeTier" data-v="'+kind+'" aria-label="حذف الشريحة">×</button></div>';
+  });
+  return h;
+}
+function addFeeTier(kind){
+  var rows=readTierRows(kind),last=rows.length?rows[rows.length-1]:null;
+  if(last&&last.to===''){toast('حدد نهاية الشريحة السابقة قبل إضافة شريحة بعدها.','bad');return}
+  var from=last?Number(last.to)+1:0;
+  rows.push({from:from,to:'',type:'fixed',value:0});
+  $('#'+kind+'Tiers').innerHTML=tierRowsHtml(kind,rows);
+  previewFees();
+}
+function removeFeeTier(kind,el){
+  var row=el.closest('.tierrow');if(row)row.remove();
+  previewFees();
+}
+function readFeesForm(f){
+  return {
+    withdraw:{tiers:validateTierRows(readTierRows('w'),'السحب')},
+    deposit:{tiers:validateTierRows(readTierRows('d'),'الإيداع')},
+    internalAuto:!!f.elements.internalAuto.checked,
+    rounding:{enabled:false,steps:4,outside:'normal'}
+  };
+}
+function previewFees(){
+  var f=$('#feesForm');if(!f)return;
+  try{
+    var cfg=readFeesForm(f),g=parseFloat(f.elements.sample.value)||0;
+    var w=roundCommission(calcTierBase(readTierRows('w'),g),cfg.rounding);
+    var d=roundCommission(calcTierBase(readTierRows('d'),g),cfg.rounding);
+    $('#feePreview').innerHTML='<div>على مبلغ <b>'+money(g)+'</b> ج.م:</div>'
+      +'<div>سحب: عمولة <b>'+money(w)+'</b> والعميل ياخد كاش <b>'+money(g-w)+'</b></div>'
+      +'<div>إيداع: عمولة <b>'+money(d)+'</b> وتستلم من العميل <b>'+money(g+d)+'</b></div>';
+  }catch(e){$('#feePreview').textContent=e.message}
+}
+function fillFees(){
+  var F=S.fees||{},w=oldFeeToTiers(F.withdraw),d=oldFeeToTiers(F.deposit);
+  if(!w.length)w=[{from:0,to:'',type:'per1000',value:0}];
+  if(!d.length)d=[{from:0,to:'',type:'per1000',value:0}];
+  $('#wTiers').innerHTML=tierRowsHtml('w',w);
+  $('#dTiers').innerHTML=tierRowsHtml('d',d);
+  var form=$('#feesForm');
+  form.elements.internalAuto.checked=!!F.internalAuto;
+  previewFees();
+}
+function refreshSettings(){
+  if(!S.feesFilled){S.feesFilled=true;fillFees()}
+  var f=$('#shopForm');if(f&&f.elements.shopName)f.elements.shopName.value=(S.shop&&S.shop.name)||'';
+}
+async function saveShopName(f){
+  var name=f.elements.shopName.value.trim();
+  if(!name)return toast('اكتب اسم المحل.','bad');
+  try{
+    await S.db.doc('meta/shop').set(Object.assign({},S.shop||{},{name:name}));
+    S.shop=Object.assign({},S.shop||{},{name:name});
+    var title=$('.brand h1');if(title)title.textContent=name;
+    toast('تم حفظ اسم المحل.');
+  }catch(e){saveErr(e)}
+}
+async function saveFees(f){
+  try{
+    var cfg=readFeesForm(f);
+    await S.db.doc('meta/fees').set(cfg);
+    S.fees=cfg;
+    toast('اتحفظت إعدادات العمولات.');
+    previewFees();
+  }catch(e){toast(e&&e.message?e.message:'تعذر حفظ الإعدادات.','bad')}
+}
+
+/* ---------- writes ---------- */
+var queues={};
+function enqueue(key,fn){
+  var p=(queues[key]||Promise.resolve()).catch(function(){}).then(fn);
+  queues[key]=p;return p;
+}
+function saveErr(e){
+  var c=e&&e.code;
+  if(c==='invalid_argument')toast('الحساب ده مش مسموحله يكتب على الصفحة. اطلب من صاحب الصفحة يديك صلاحية مساهم.','bad');
+  else if(c==='quota_exceeded')toast('قاعدة البيانات امتلأت. كلّم صاحب الصفحة.','bad');
+  else toast('مقدرناش نحفظ. اتأكد من النت وجرّب تاني.','bad');
+}
+async function writeTx(t){
+  var id=S.db.collection('days').doc().id;
+  var ref=S.db.doc('days/'+t.day);
+  await enqueue('day:'+t.day,async function(){
+    var item={};item[id]=t;
+    try{await ref.update({items:item})}
+    catch(e){
+      var s=await ref.get();
+      if(s.exists)await ref.update({items:item});
+      else await ref.set({day:t.day,items:item});
+    }
+    var chk=await ref.get();
+    var got=chk.data();
+    if(!(got&&got.items&&got.items[id]))await ref.update({items:item});
+  });
+  return id;
+}
+async function voidTx(day,id,reason){
+  return enqueue('day:'+day,async function(){
+    var ref=S.db.doc('days/'+day),snap=await ref.get(),data=snap.data()||{},items=Object.assign({},data.items||{});
+    if(!Object.prototype.hasOwnProperty.call(items,id))throw new Error('العملية غير موجودة في سجل اليوم. حدّث الصفحة وحاول مرة أخرى.');
+    delete items[id];
+    await ref.set(Object.assign({},data,{items:items}));
+    if(!S.days[day])S.days[day]={};
+    S.days[day]=Object.assign({},S.days[day],{items:items});
+    recompute();
+  });
+}
+function voidLedger(id,reason){
+  return S.db.doc('ledger/'+id).delete();
+}
+
+/* ---------- toast & modal ---------- */
+var toastTimer=null;
+function toast(msg,kind){
+  var h=$('#toast');if(!h)return;
+  h.innerHTML='<div class="'+(kind||'')+'">'+esc(msg)+'</div>';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){h.innerHTML=''},3200);
+}
+function openModal(title,html,kind){
+  var h=$('#modalHost');if(!h)return;
+  S.modalKind=kind||'form';
+  h.innerHTML='<div class="scrim" data-act="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="mhead"><h3>'+esc(title)+'</h3><button class="icon" data-act="closeModal" aria-label="إغلاق">×</button></div><div class="mbody">'+html+'</div></div></div>';
+  var f=h.querySelector('input:not([type=checkbox]),select,textarea');
+  if(f&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))f.focus();
+}
+function closeModal(){
+  var h=$('#modalHost');if(h)h.innerHTML='';
+  S.modalKind='';S.stmt=null;
+}
+
+/* ---------- screens ---------- */
+function ready(){var L=S.loaded;return L.shop&&L.staff&&L.wallets&&L.customers&&L.ledger&&L.days}
+function desired(){
+  if(S.noDb)return 'nodb';
+  if(!ready())return 'loading';
+  if(!Object.keys(S.staff).length)return 'setup';
+  if(!S.me)return 'lock';
+  return 'app';
+}
+function onData(){
+  if(!S.me&&S.loaded.staff){
+    try{
+      var savedId=localStorage.getItem('arte_cash_staff_id'),savedStaff=savedId&&S.staff[savedId];
+      if(savedStaff&&savedStaff.active!==false)S.me={id:savedId,name:savedStaff.name,role:savedStaff.role,perms:savedStaff.perms||{}};
+      else if(savedId)localStorage.removeItem('arte_cash_staff_id');
+    }catch(e){}
+  }
+  recompute();
+  if(ready()&&navigator.onLine&&!S.offlineMode&&!offlineQueueRead().length){localStorage.setItem('arte_cash_last_sync',String(Date.now()));}
+  var d=desired();
+  if(d!==S.screen){S.screen=d;render()}
+  else if(d==='app'){scheduleRefresh();paintSyncBar();}
+  else if(d==='loading')render();
+}
+function render(){
+  var s=S.screen;
+  if(s==='nodb'){
+    root.innerHTML='<div class="center card"><h1>افتح الصفحة من Claude</h1><p class="muted">الصفحة دي بتحفظ البيانات جوه حساب Claude. افتحها من الرابط وانت داخل بحسابك، أو اطلب من صاحب الصفحة يدعوك.</p></div>';
+  }else if(s==='loading'){
+    root.innerHTML='<div class="center card"><h1>بنحمّل البيانات…</h1><p class="muted">'+(S.timeout?'الاتصال اتأخر أو القراءة فشلت.':'ثواني بس.')+'</p>'+(S.loadError?'<p class="err" style="direction:ltr;word-break:break-word;text-align:left">'+esc(S.loadError)+'</p>':'')+'<button class="btn" onclick="location.reload()">إعادة المحاولة</button></div>';
+  }else if(s==='setup'){
+    renderSetup();
+  }else if(s==='lock'){
+    renderLock();
+  }else if(s==='app'){
+    buildApp();
+    startIdle();
+    refresh();
+  }
+}
+function renderSetup(){
+  root.innerHTML='<div class="wrap"><div class="center card" style="text-align:right"><h1>تجهيز الدفتر لأول مرة</h1>'
+   +'<p class="muted">اكتب اسم المحل وبيانات المدير. المدير بياخد كل الصلاحيات وبيضيف باقي الموظفين.</p>'
+   +'<form id="setupForm" class="form" novalidate>'
+   +'<label>اسم المحل<input name="shop" placeholder="مثلا: محل النور للاتصالات" required></label>'
+   +'<label>اسم المدير<input name="name" required></label>'
+   +'<div class="row2"><label>الرقم السري (4 إلى 6 أرقام)<input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>'
+   +'<label>تأكيد الرقم السري<input name="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label></div>'
+   +'<p class="err" id="setupErr" role="alert"></p>'
+   +'<button class="btn primary big" type="submit">ابدأ</button></form></div></div><div id="modalHost"></div><div id="toast"></div>';
+}
+function renderLock(){
+  var name=(S.shop&&S.shop.name)||'دفتر فودافون كاش';
+  var keys='';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){keys+='<button type="button" data-act="pad" data-v="'+n+'">'+n+'</button>'});
+  keys+='<button type="button" class="sm" data-act="padBack" aria-label="مسح رقم">⌫</button><button type="button" data-act="pad" data-v="0">0</button><button type="button" class="go" data-act="padGo">دخول</button>';
+  var desktop=!!(window.matchMedia&&(matchMedia('(pointer:fine)').matches||matchMedia('(min-width:821px)').matches));
+  root.innerHTML='<div class="lockwrap"><div class="lock card"><div class="login-mark">🔐</div><p class="eyebrow">'+esc(name)+'</p><h1>تسجيل الدخول</h1><p class="login-sub">أدخل الرقم السري للمتابعة</p>'
+   +'<div class="dots" id="dots" aria-hidden="true"></div>'
+   +'<input id="pin" class="'+(desktop?'desktop-pin':'sr')+'" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="الرقم السري" placeholder="أدخل الرقم السري">'
+   +'<div class="pad" '+(desktop?'hidden':'')+'>'+keys+'</div>'
+   +(desktop?'<button type="button" class="btn primary big login-submit" data-act="padGo">تسجيل الدخول</button>':'')
+   +'<p class="err" id="lockErr" role="alert"></p></div></div><div id="modalHost"></div><div id="toast"></div>';
+  drawDots();
+  if(desktop){var p=$('#pin');if(p){p.focus();p.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lockGo()}})}}
+}
+function drawDots(){
+  var p=$('#pin'),d=$('#dots');if(!p||!d)return;
+  var n=Math.max(4,p.value.length),h='';
+  for(var i=0;i<n;i++)h+='<i class="'+(i<p.value.length?'on':'')+'"></i>';
+  d.innerHTML=h;
+}
+async function tryLogin(pin){
+  for(var id in S.staff){
+    var s=S.staff[id];
+    if(s.active===false)continue;
+    if(await hashPin(pin,s.salt)===s.hash){
+      S.me={id:id,name:s.name,role:s.role,perms:s.perms||{}};
+      try{localStorage.setItem('arte_cash_staff_id',id)}catch(e){}
+      S.tab='tx';S.fails=0;
+      return true;
+    }
+  }
+  return false;
+}
+function lockSilent(){
+  var p=$('#pin');if(!p)return;
+  p.value=p.value.replace(/\D/g,'');
+  drawDots();
+}
+function afterLogin(){
+  S.screen='app';render();
+  var host=$('#modalHost');
+  if(host){
+    host.innerHTML='<div class="welcome-overlay" role="dialog" aria-modal="true"><div class="welcome-card">'
+      +'<div class="welcome-hearts"><span>♥</span><span>♡</span><span>♥</span></div>'
+      +'<div class="welcome-icon">💖</div><h2>أهلاً وسهلاً</h2>'
+      +'<p><b>'+esc(S.me&&S.me.name||'')+'</b></p>'
+      +'<div class="welcome-sparkle">نتمنى لك يوماً سعيداً ✨</div>'
+      +'<button type="button" class="btn primary welcome-close" data-act="closeWelcome">متابعة</button>'
+      +'</div></div>';
+    clearTimeout(welcomeTimer);
+    welcomeTimer=setTimeout(function(){var h=$('#modalHost');if(h&&h.querySelector('.welcome-overlay'))h.innerHTML=''},4200);
+  }
+}
+var welcomeTimer=null;
+function closeWelcome(){
+  clearTimeout(welcomeTimer);
+  var h=$('#modalHost');if(h)h.innerHTML='';
+}
+async function lockGo(){
+  var p=$('#pin'),err=$('#lockErr');if(!p)return;
+  if(Date.now()<S.lockedUntil){err.textContent='استنى '+Math.ceil((S.lockedUntil-Date.now())/1000)+' ثانية وجرّب تاني.';return}
+  if(p.value.length<4){err.textContent='الرقم السري 4 أرقام على الأقل.';return}
+  if(await tryLogin(p.value)){afterLogin();return}
+  S.fails++;
+  p.value='';drawDots();
+  if(S.fails>=5){S.lockedUntil=Date.now()+30000;S.fails=0;err.textContent='محاولات كتير غلط. استنى 30 ثانية.'}
+  else err.textContent='الرقم السري غلط.';
+}
+function lock(){
+  clearTimeout(idleTimer);
+  try{localStorage.removeItem('arte_cash_staff_id')}catch(e){}
+  S.me=null;S.screen='lock';S.sig=null;
+  closeModal();render();
+}
+var idleTimer=null;
+function startIdle(){
+  var reset=function(){
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(function(){if(S.screen==='app')lock()},5*60*1000);
+  };
+  if(!startIdle.bound){
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){if(S.screen==='app')reset()},{passive:true})});
+    startIdle.bound=true;
+  }
+  reset();
+}
+
+function syncStatusText(){
+  var n=offlineQueueRead().length,stamp=Number(localStorage.getItem('arte_cash_last_sync')||0);
+  if(!navigator.onLine)return 'غير متصل — البيانات محفوظة على هذا الجهاز'+(n?' · عمليات معلّقة: '+n:'');
+  if(n)return 'في انتظار المزامنة · عمليات معلّقة: '+n;
+  return 'آخر مزامنة: '+(stamp?new Date(stamp).toLocaleString('ar-EG'):'لم تتم بعد');
+}
+function paintSyncBar(){
+  var bar=$('#syncBar'),label=$('#syncStatus'),btn=$('#syncButton');if(!bar||!label)return;
+  var n=offlineQueueRead().length;label.textContent=syncStatusText();
+  bar.classList.toggle('offline',!navigator.onLine);bar.classList.toggle('pending',n>0);bar.classList.toggle('synced',navigator.onLine&&!n);
+  if(btn){btn.disabled=S.syncBusy||!navigator.onLine;btn.textContent=S.syncBusy?'جاري المزامنة…':'مزامنة الآن'}
+}
+/* ---------- app shell ---------- */
+function buildApp(){
+  var shopName=(S.shop&&S.shop.name)||'دفتر فودافون كاش';
+  root.innerHTML='<div class="wrap">'
+   +'<header class="top"><div class="brand"><h1>'+esc(shopName)+'</h1><p class="muted" id="who"></p></div><div class="top-actions">' +(isOwner()||staffUi('walletQuickButton',false)?'<button class="btn wallet-quick-btn header-icon-btn" type="button" data-act="walletQuickTotal" title="إجمالي أرصدة المحافظ" aria-label="إجمالي أرصدة المحافظ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h14a1 1 0 0 1 1 1v13H5a2 2 0 0 1-2-2V7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.8 8H19a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="14" r="0.8" fill="currentColor"/></svg></button>':'')+'<button class="btn header-icon-btn theme-toggle-btn" type="button" data-act="toggleTheme" title="التبديل إلى الوضع الداكن" aria-label="التبديل إلى الوضع الداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button><button class="btn header-icon-btn" type="button" data-act="lock" title="قفل" aria-label="قفل"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg></button></div></header>'
+   +'<div id="syncBar" class="sync-bar"><span id="syncStatus">'+syncStatusText()+'</span><button type="button" class="btn small" data-act="syncNow" id="syncButton">مزامنة الآن</button></div>'
+   +(S.canWrite===false?'<div class="alert warn">حسابك ده للقراءة بس، مش هتقدر تسجّل عمليات. اطلب صلاحية مساهم من صاحب الصفحة.</div>':'')
+   +'<nav class="tabs" id="nav" role="tablist" aria-label="الأقسام"></nav>'
+
+   +'<section id="p-tx" class="panel" hidden><div class="cols">'
+   +'<form id="txForm" class="card form" autocomplete="off" novalidate>'
+   +'<div class="tx-form-head"><h2>عملية جديدة</h2><div class="tx-size-tools" aria-label="حجم قائمة العملية">'
+   +'<button type="button" data-act="txSize" data-size="small" title="صغير">صغير</button>'
+   +'<button type="button" data-act="txSize" data-size="medium" title="متوسط">متوسط</button>'
+   +'<button type="button" data-act="txSize" data-size="large" title="كبير">كبير</button>'
+   +'</div></div>'
+   +'<label>المحفظة<select id="fWallet"></select></label>'
+   +'<div class="whint" id="wHint"></div>'
+   +'<div id="walletMeter" class="wallet-meter" hidden></div>'
+   +'<div class="seg" id="kindSeg" role="group" aria-label="نوع العملية"></div>'
+   +'<p class="hint" id="kindHint"></p>'
+   +'<div class="row2"><label><span id="amtLbl">المبلغ</span><input id="fAmount" type="number" inputmode="decimal" min="0" step="any"></label>'
+   +'<label>عمولة المحل (ج.م)<input id="fFee" type="number" inputmode="decimal" min="0" step="any"></label></div>'
+   +'<label id="tfeeWrap" hidden>رسوم التحويل (ج.م)<input id="fTfee" type="number" inputmode="decimal" min="0" step="any" value="1"></label>'
+   +'<label id="customerNameWrap" hidden>اسم العميل<input id="fCustomerName" maxlength="80" autocomplete="off"></label>'
+   +'<label id="phoneWrap">رقم موبايل العميل<input id="fPhone" class="ltr" inputmode="numeric" maxlength="11"></label>'
+   +'<div class="calc" id="calcBox" aria-live="polite" hidden></div>' 
+   +'<div id="payBox" class="form" hidden><div class="seg" id="paySeg" role="group" aria-label="طريقة الدفع">'
+   +'<button type="button" data-act="pay" data-v="cash">نقدي</button><button type="button" data-act="pay" data-v="credit">آجل</button></div>'
+   +'<label id="custWrap" hidden>العميل الآجل<select id="fCust"></select></label></div>'
+   +'<label id="noteWrap">ملاحظة (اختياري)<input id="fNote" maxlength="120"></label>'
+   +'<div id="fProblems"></div>'
+   +'<button class="btn primary big" id="fSubmit" type="submit">تسجيل العملية</button>'
+   +'</form>'
+   +'<button type="button" class="btn" id="toggleTxLog" data-act="toggleTxLog" aria-expanded="false" style="width:min(100%,720px);margin:0 auto">إظهار سجل العمليات</button>'
+   +'<div class="card" id="txLogCard" hidden><div class="cardhead"><h2 id="logTitle">سجل العمليات</h2><div class="logheadtools"><div class="logsearch"><input id="logSearch" type="search" placeholder="رقم موبايل العميل" autocomplete="off"><button type="button" class="searchbtn" data-act="runLogSearch" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div>'+(isOwner()?'<button type="button" class="btn small" data-act="openLogPrefs">⚙ عرض السجل</button>':'')+'</div></div><div id="txLog" class="scroll"></div></div>'
+   +'</div></section>'
+
+   +'<section id="p-wallets" class="panel" hidden>'
+   +'<div class="toolbar"><h2>إدارة المحافظ</h2><button class="btn primary" id="walletNewBtn" data-act="walletNew">+ محفظة جديدة</button></div>'
+   +'<div class="tiles" id="walletTiles"></div><div class="wgrid" id="walletsBody"></div></section>'
+
+   +'<section id="p-credit" class="panel" hidden>'
+   +'<div class="tiles" id="creditTiles"></div>'
+   +'<div class="toolbar credit-tools"><label class="credit-search">بحث بالاسم أو الرقم<input id="custQ" type="search" autocomplete="off"></label><button class="btn primary" data-act="custNew">+ عميل آجل</button></div>'
+   +'<div class="credit-filter-row"><label>عرض العملاء<select id="creditFilter" class="credit-filter-select">'
+   +'<option value="all">الكل</option><option value="owes">عليه للمحل</option><option value="credit">له عند المحل</option></select></label></div>'
+   +'<div class="card"><div class="list" id="creditBody"></div></div></section>'
+
+   +'<section id="p-reports" class="panel" hidden>'
+   +'<div class="toolbar"><div class="seg" id="rangeSeg" role="group" aria-label="الفترة"></div>'
+   +'<button class="btn" data-act="exportCsv">تصدير CSV</button></div>'
+   +'<div class="row2" id="customRange" hidden style="margin-bottom:14px"><label>من<input id="rFrom" type="date"></label><label>إلى<input id="rTo" type="date"></label></div>'
+   +'<div id="repBody"></div></section>'
+
+   +'<section id="p-staff" class="panel" hidden>'
+   +'<div class="toolbar"><h2>الموظفين والصلاحيات</h2><button class="btn primary" data-act="staffNew">+ موظف جديد</button></div>'
+   +'<div class="card"><div class="list" id="staffBody"></div></div></section>'
+
+   +'<section id="p-settings" class="panel" hidden>'
+   +'<div class="toolbar"><h2>إعدادات المحل</h2></div>'
+   +'<form id="shopForm" class="card form" novalidate><label>اسم المحل<input name="shopName" value="'+esc((S.shop&&S.shop.name)||'')+'" required></label><button class="btn primary" type="submit">حفظ اسم المحل</button></form>'
+   +'<div class="toolbar"><h2>عمولات المحل</h2></div>'
+   +'<form id="feesForm" class="card form" novalidate>'
+   +'<div class="settingline"><div class="desc"><b>تفعيل التحويل الداخلي التلقائي</b><span class="hint">عند التفعيل، يحفظ اختيار التحويل الداخلي التلقائي عند تطابق رقم العميل مع محفظة مسجلة. يلزم ربطه بمسار تنفيذ التحويل الداخلي داخل العمليات.</span></div><label class="switch"><input name="internalAuto" type="checkbox"><span></span></label></div>'
+   +'<div class="tierbox"><h3>عمولات السحب (خروج النقدية)</h3><p class="hint">حدد شرائح عمولة السحب. كل عملية تطبق عليها شريحة واحدة حسب مبلغ العملية.</p>'
+   +'<div class="tierhead"><span>من (ج.م)</span><span>إلى (ج.م)</span><span>النوع</span><span>القيمة</span><span></span></div><div id="wTiers"></div>'
+   +'<button type="button" class="btn tier-add" data-act="addFeeTier" data-v="w">+ إضافة شريحة</button></div>'
+   +'<div class="tierbox"><h3>عمولات الإيداع (دخول النقدية)</h3><p class="hint">حدد شرائح الإيداع بشكل مستقل عن السحب.</p>'
+   +'<div class="tierhead"><span>من (ج.م)</span><span>إلى (ج.م)</span><span>النوع</span><span>القيمة</span><span></span></div><div id="dTiers"></div>'
+   +'<button type="button" class="btn tier-add" data-act="addFeeTier" data-v="d">+ إضافة شريحة</button></div>'
+   +'<label>جرّب بمبلغ<input name="sample" type="number" inputmode="decimal" step="any" min="0" value="1000"></label>'
+   +'<div class="calc" id="feePreview"></div>'
+   +'<button class="btn primary big" type="submit">حفظ الإعدادات</button></form></section>'
+   +'</div><div id="modalHost"></div><div id="toast" role="status" aria-live="polite"></div>';
+}
+var refreshQueued=false;
+function scheduleRefresh(){
+  if(refreshQueued)return;refreshQueued=true;
+  requestAnimationFrame(function(){refreshQueued=false;refresh()});
+}
+function tabsFor(){
+  var t=[];
+  if(can('tx'))t.push(['tx','عملية جديدة']);
+  if(can('credit'))t.push(['credit','العملاء الآجل']);
+  if(can('reports'))t.push(['wallets','إدارة المحافظ']);
+  if(isOwner())t.push(['staff','الموظفين']);
+  if(can('reports'))t.push(['reports','التقارير']);
+  if(isOwner())t.push(['settings','العمولات']);
+  return t;
+}
+function refresh(){
+  if(S.screen!=='app'||!$('#nav'))return;
+  var who=$('#who');
+  if(who)who.textContent=S.me.name;
+  var tabs=tabsFor();
+  if(!tabs.some(function(t){return t[0]===S.tab}))S.tab=tabs.length?tabs[0][0]:'';
+  $('#nav').innerHTML=tabs.map(function(t){return '<button class="tab" role="tab" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(t[0]===S.tab)+'">'+esc(t[1])+'</button>'}).join('');
+  ['tx','wallets','credit','reports','staff','settings'].forEach(function(k){var p=$('#p-'+k);if(p)p.hidden=(k!==S.tab)});
+  if(!tabs.length){$('#p-tx').hidden=false;$('#p-tx').innerHTML='<div class="card empty">الحساب ده معندوش صلاحيات. اطلب من المدير يفعّلها.</div>';return}
+  if(S.tab==='tx')refreshTx();
+  else if(S.tab==='wallets')refreshWallets();
+  else if(S.tab==='credit')refreshCredit();
+  else if(S.tab==='reports')refreshReports();
+  else if(S.tab==='staff')refreshStaff();
+  else if(S.tab==='settings')refreshSettings();
+  if(S.modalKind==='stmt'&&S.stmt)openStatement(S.stmt);
+}
+
+/* ---------- transactions panel ---------- */
+function setOptions(sel,items,placeholder){
+  var cur=sel.value;
+  var h=placeholder?'<option value="">'+esc(placeholder)+'</option>':'';
+  items.forEach(function(i){h+='<option value="'+esc(i.id)+'">'+esc(i.label)+'</option>'});
+  sel.innerHTML=h;
+  if(cur&&items.some(function(i){return i.id===cur}))sel.value=cur;
+}
+function refreshTx(){
+  var K=KINDS[S.kind];
+  if(!K){S.kind='withdraw';K=KINDS.withdraw}
+  var seg=$('#kindSeg');
+  var h='';
+  Object.keys(KINDS).forEach(function(k){
+    h+='<button type="button" data-act="kind" data-v="'+k+'" aria-pressed="'+(S.kind===k)+'">'+esc(KINDS[k].label)+'</button>';
+  });
+  seg.innerHTML=h;
+  var txForm=$('#txForm');
+  if(txForm){
+    var savedTxSize='medium';
+    try{var storedTxSize=localStorage.getItem('arte_cash_tx_size');if(/^(small|medium|large)$/.test(storedTxSize))savedTxSize=storedTxSize}catch(e){}
+    txForm.classList.remove('tx-size-small','tx-size-medium','tx-size-large');
+    txForm.classList.add('tx-size-'+savedTxSize);
+    root.querySelectorAll('[data-act="txSize"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.size===savedTxSize))});
+  }
+  $('#kindHint').textContent=K.hint;
+  $('#kindHint').hidden=(S.kind==='withdraw'||S.kind==='deposit');
+  $('#noteWrap').hidden=!(S.kind==='deposit'&&S.pay==='credit');
+  // Translucent colors and pressed feedback are controlled by CSS.
+  $('#customerNameWrap').hidden=S.kind!=='deposit';
+  $('#phoneWrap').hidden=S.kind!=='deposit';
+  $('#fPhone').required=false;
+  if(S.kind!=='deposit'){$('#fPhone').value='';$('#fCustomerName').value='';}
+  var ws=walletList(true);
+  var walletSelect=$('#fWallet');
+  setOptions(walletSelect,ws.map(function(w){return {id:w.id,label:w.name+(w.number?' — '+w.number:'')}}),ws.length?'':'مفيش محافظ');
+  walletSelect.classList.toggle('wallet-withdraw',S.kind==='withdraw');
+  walletSelect.classList.toggle('wallet-deposit',S.kind==='deposit');
+  var payOk=S.kind==='deposit'&&can('credit');
+  $('#payBox').hidden=!payOk;
+  if(!payOk)S.pay='cash';
+  if(S.kind==='deposit'&&!$('#fTfee').value)$('#fTfee').value='1';
+  var ps=$('#paySeg');
+  Array.prototype.forEach.call(ps.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.v===S.pay))});
+  $('#custWrap').hidden=!(payOk&&S.pay==='credit');
+  setOptions($('#fCust'),customerList().map(function(c){return {id:c.id,label:c.name+(S.cb[c.id]>0?' (عليه '+fmt(S.cb[c.id])+')':'')}}),'اختار العميل');
+  $('#wHint').innerHTML=wHint();
+  renderWalletMeter();
+  $('#fSubmit').disabled=S.busy||!ws.length||S.canWrite===false;
+  var logCard=$('#txLogCard'),logButton=$('#toggleTxLog');
+  if(logCard)logCard.hidden=!S.showTxLog;
+  if(logButton){logButton.textContent=S.showTxLog?'إخفاء سجل العمليات':'إظهار سجل العمليات';logButton.setAttribute('aria-expanded',String(S.showTxLog))}
+  updateCalc();
+  renderTxLog();
+}
+function renderWalletMeter(){
+  var el=$('#walletMeter');if(!el)return;
+  var wid=$('#fWallet').value,w=S.wallets[wid],st=S.ws[wid];
+  if(!w||!st){el.hidden=true;el.innerHTML='';return}
+  var dir=KINDS[S.kind].dir,limit=+(dir==='in'?w.monthIn:w.monthOut)||0;
+  var used=+(dir==='in'?st.mIn:st.mOut)||0;
+  if(!(limit>0)){el.hidden=true;el.innerHTML='';return}
+  var remaining=Math.max(0,limit-used),pct=Math.max(0,Math.min(100,remaining/limit*100));
+  var cls=pct<=25?'red':(pct<=60?'yellow':'green');
+  el.hidden=false;el.className='wallet-meter '+cls+' '+(S.kind==='withdraw'?'withdraw':'deposit');
+  el.innerHTML='<div class="meter-head"><span>المتبقي من الحد الشهري</span><b>'+pct.toFixed(0)+'%</b></div>'+
+    '<div class="meter-track"><i style="width:'+pct.toFixed(2)+'%"></i></div>';
+}
+function wHint(){
+  var wid=$('#fWallet').value,w=S.wallets[wid];
+  if(!w)return '<span class="hint">ضيف محفظة من تبويب المحافظ الأول.</span>';
+  var st=S.ws[wid]||{bal:0,dIn:0,dOut:0,mIn:0,mOut:0},dir=KINDS[S.kind].dir;
+  var dayKey=dir==='in'?'dayIn':'dayOut',monthKey=dir==='in'?'monthIn':'monthOut';
+  var dayUsed=dir==='in'?st.dIn:st.dOut,monthUsed=dir==='in'?st.mIn:st.mOut;
+  var dayLimit=+w[dayKey]||0,monthLimit=+w[monthKey]||0;
+  function stat(label,value,sub,cls){
+    return '<div class="wallet-stat '+cls+'"><div class="stat-label">'+label+'</div><div class="stat-value">'+value+'</div><div class="stat-sub">'+sub+'</div></div>';
+  }
+  var html='<div class="whint wallet-summary">';
+  if(isOwner()||staffUi('walletTotals',false))html+=stat('رصيد المحفظة',money(st.bal)+' ج.م','الرصيد الحالي','balance');
+  html+=stat('الحد اليومي',dayLimit?money(Math.max(0,dayLimit-dayUsed))+' ج.م':'بلا حد',dayLimit?'متبقي من '+money(dayLimit)+' ج.م':'غير محدد','daily');
+  html+=stat('الحد الشهري',monthLimit?money(Math.max(0,monthLimit-monthUsed))+' ج.م':'بلا حد',monthLimit?'متبقي من '+money(monthLimit)+' ج.م':'غير محدد','monthly');
+  return html+'</div>';
+}
+function showProblems(list,mode){
+  var el=$('#fProblems');
+  var cls=mode==='confirm'?'warn':'bad';
+  var tail=mode==='confirm'?'<br><b>اضغط تسجيل مرة تانية لو متأكد إنك عايز تتجاوز.</b>':(mode==='block'?'<br>مش مسموحلك تتجاوز.':'');
+  el.innerHTML=list.length?'<div class="alert '+cls+'">'+list.map(esc).join('<br>')+tail+'</div>':'';
+}
+function normalizeWalletPhone(value){
+  return String(value||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+    .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})
+    .replace(/\\D/g,'');
+}
+async function submitTx(){
+  if(S.busy)return;
+  var wid=$('#fWallet').value,k=S.kind,K=KINDS[k];
+  var inp=parseFloat($('#fAmount').value);
+  var fee=parseFloat($('#fFee').value)||0;
+  var tfee=k==='deposit'?(parseFloat($('#fTfee').value)||0):0;
+  if(!wid||!S.wallets[wid])return showProblems(['اختار المحفظة.'],'block');
+  if(!(inp>0))return showProblems(['اكتب المبلغ.'],'');
+  if(fee<0||tfee<0)return showProblems(['العمولة ورسوم التحويل مينفعش يبقوا بالسالب.'],'block');
+  if(k==='withdraw'&&fee>=inp)return showProblems(['العمولة لازم تبقى أقل من المبلغ.'],'block');
+  var amount=inp;
+  var net=k==='withdraw'?inp-fee:inp;
+  var gross=k==='deposit'?inp+fee:inp;
+  var cust='';
+  if(k==='deposit'&&S.pay==='credit'&&can('credit')){
+    cust=$('#fCust').value;
+    if(!cust)return showProblems(['اختار العميل الآجل.'],'block');
+  }
+  var customerName=k==='deposit'?$('#fCustomerName').value.trim():'';
+  var phone=k==='deposit'?$('#fPhone').value.trim():'';
+  if(k==='deposit'&&!customerName&&!phone)return showProblems(['اكتب اسم العميل أو رقم موبايله قبل تسجيل عملية الإيداع.'],'');
+  if(k==='deposit'&&phone&&normalizeWalletPhone(phone).length!==11)return showProblems(['رقم موبايل العميل لازم يكون 11 رقم بالضبط.'],'block');
+  var transferTo='';
+  if(k==='deposit'&&S.fees&&S.fees.internalAuto&&phone){
+    var normalizedPhone=normalizeWalletPhone(phone);
+    var matches=walletList(true).filter(function(w){
+      return w.id!==wid&&normalizeWalletPhone(w.number)===normalizedPhone&&normalizedPhone.length>0;
+    });
+    if(matches.length>1)return showProblems(['رقم الموبايل مسجل على أكثر من محفظة. راجع أرقام المحافظ قبل التحويل.'],'block');
+    if(matches.length===1)transferTo=matches[0].id;
+  }
+  var probs=checkLimits(wid,K.dir,amount,tfee);
+  if(transferTo){
+    probs=probs.concat(checkLimits(transferTo,'in',amount,0));
+  }
+  if(cust){
+    var c=S.customers[cust],bal=S.cb[cust]||0,L=+c.creditLimit||0;
+    if(L>0&&bal+amount+fee>L)probs.push('العميل هيعدّي حد الآجل ('+fmt(L)+' ج.م). عليه دلوقتي '+fmt(bal)+' ج.م.');
+  }
+  var sig=JSON.stringify([wid,k,inp,fee,tfee,cust,transferTo]);
+  if(probs.length){
+    var onlyLimitProblems=probs.every(function(p){
+      return /^(الحد اليومي للوارد|الحد الشهري للوارد|الحد اليومي للصادر|الحد الشهري للصادر):/.test(p)||p.indexOf('العميل هيعدّي حد الآجل')===0;
+    });
+    if(!onlyLimitProblems||!can('overrideLimit'))return showProblems(probs,'block');
+    if(S.sig!==sig){S.sig=sig;return showProblems(probs,'confirm')}
+  }
+  S.sig=null;showProblems([],'');
+  var now=Date.now();
+  var note=$('#fNote').value.trim();
+  if(transferTo)note=(note?note+' — ':'')+'تحويل داخلي إلى '+S.wallets[transferTo].name;
+  var t={ts:now,day:dayOf(new Date(now)),wallet:wid,walletName:S.wallets[wid].name,kind:k,dir:K.dir,amount:amount,gross:gross,net:net,fee:fee,tfee:tfee,
+    phone:phone,transferTo:transferTo,transferToName:transferTo?S.wallets[transferTo].name:'',customer:cust,customerName:customerName||(cust?S.customers[cust].name:''),note:note,
+    by:S.me.id,byName:S.me.name};
+  S.pendingTx=t;
+  var result=k==='withdraw'?'العميل هيستلم نقدي':(k==='deposit'?'المحل هيستلم':'تأكيد العملية');
+  var value=k==='withdraw'?net:gross;
+  openModal('تأكيد تسجيل العملية',
+    '<div class="calc"><div>'+result+'</div><div class="big">'+money(value)+' <small>ج.م</small></div>'
+    +(k==='withdraw'?'<div>المبلغ المسجل: '+money(gross)+' ج.م</div>':'')
+    +(k==='deposit'?'<div>المبلغ المرسل للعميل: '+money(amount)+' ج.م</div><div>رسوم التحويل: '+money(tfee)+' ج.م</div>':'')
+    +'</div><p class="hint">راجع التفاصيل، ثم اضغط تأكيد لحفظ العملية.</p>'
+    +'<div class="actions"><button class="btn primary grow" type="button" data-act="confirmTx">تأكيد</button><button class="btn" type="button" data-act="closeModal">رجوع</button></div>','confirmTx');
+}
+
+var saveBellContext=null;
+function prepareSaveBell(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!saveBellContext)saveBellContext=new AC();
+    if(saveBellContext.state==='suspended')saveBellContext.resume();
+  }catch(e){}
+}
+function playSaveSound(kind){
+  try{
+    var ctx=saveBellContext;
+    if(!ctx)return;
+    if(ctx.state==='suspended')ctx.resume();
+    var start=ctx.currentTime+0.025;
+    var notes,spacing,duration,volume,type;
+    if(kind==='deposit'){
+      /* Original mobile-wallet-style transfer confirmation: bright electronic double chime. */
+      notes=[784,1174.7,1568,1174.7,1568];spacing=.085;duration=.34;volume=.12;type='triangle';
+    }else if(kind==='withdraw'){
+      notes=[988,1318.5,1760];spacing=.12;duration=.48;volume=.13;type='sine';
+    }else if(kind==='debt'){
+      notes=[659.3,523.3];spacing=.16;duration=.42;volume=.11;type='triangle';
+    }else if(kind==='payment'){
+      /* Debt collection: warm low double bell, deliberately unlike the cash-withdrawal chime. */
+      notes=[523.3,392,523.3,659.3];spacing=.19;duration=.30;volume=.105;type='triangle';
+    }else{return}
+    notes.forEach(function(freq,i){
+      var at=start+i*spacing,osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=type;
+      osc.frequency.setValueAtTime(freq,at);
+      gain.gain.setValueAtTime(.0001,at);
+      gain.gain.exponentialRampToValueAtTime(volume,at+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(at);osc.stop(at+duration+.02);
+    });
+  }catch(e){}
+}
+
+function speakSaveSuccess(kind){
+  try{
+    if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+    var utterance=new SpeechSynthesisUtterance(kind==='deposit'?'تمت عملية الإيداع بنجاح':'تمت عملية السحب بنجاح');
+    utterance.lang='ar-EG';utterance.rate=.92;utterance.pitch=1;utterance.volume=1;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var voice=voices.find(function(v){return v.lang==='ar-EG'})||voices.find(function(v){return /^ar(-|$)/i.test(v.lang)});
+    if(voice)utterance.voice=voice;
+    window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+  }catch(e){}
+}
+async function confirmTx(){
+  if(S.busy||!S.pendingTx)return;
+  prepareSaveBell();
+  var t=S.pendingTx;S.busy=true;
+  try{
+    await writeTx(t);
+    speakSaveSuccess(t.kind==='deposit'?'deposit':'withdraw');
+    S.pendingTx=null;closeModal();
+    $('#fAmount').value='';$('#fFee').value='';$('#fTfee').value='1';$('#fPhone').value='';$('#fCustomerName').value='';$('#fNote').value='';
+    S.feeManual=false;
+    toast(t.kind==='withdraw'?'تم حفظ السحب. العميل استلم '+fmt(t.net)+' ج.م نقدي.':'تم حفظ الإيداع. المحل استلم '+fmt(t.gross)+' ج.م.');
+    $('#fAmount').focus();
+  }catch(e){saveErr(e)}
+  S.busy=false;
+  if(S.screen==='app')refreshTx();
+}
+
+ function logColumns(){
+   var p=S.logPrefs||{};
+   return [['date','التاريخ'],['time','الوقت'],['kind','العملية'],['wallet','المحفظة'],['amount','المبلغ'],['fee','العمولة والرسوم'],['net','الصافي'],['customer','بيانات العميل'],['staff','الموظف']].filter(function(x){return p[x[0]]!==false});
+ }
+
+ function saveLogPrefs(){
+   if(!isOwner())return;
+   var host=$('#modalHost'),next={};if(!host)return;
+   host.querySelectorAll('input[data-col]').forEach(function(i){next[i.dataset.col]=i.checked});
+   if(!Object.keys(next).some(function(k){return next[k]})){toast('اختار عمود واحد على الأقل.','bad');return}
+   S.logPrefs=Object.assign({},S.logPrefs,next);
+   S.db.doc('meta/logPrefs').set(S.logPrefs).then(function(){closeModal();toast('تم حفظ اختيارات ظهور السجل للموظفين.');renderTxLog()})
+     .catch(function(){toast('تعذر حفظ إعدادات السجل.','bad')});
+ }
+ function openLogPrefs(){
+   if(!isOwner())return;
+   var choices=[['date','التاريخ'],['time','الوقت'],['kind','نوع العملية'],['wallet','اسم ورقم المحفظة'],['amount','المبلغ'],['fee','العمولة ورسوم التحويل'],['net','الصافي'],['customer','بيانات العميل والملاحظة'],['staff','اسم الموظف']];
+   var html='<p class="hint">حدد البيانات التي تريد أن تظهر في سجل الموظفين.</p><div class="logprefs-list">'+
+     choices.map(function(x){return '<label><input type="checkbox" data-col="'+x[0]+'" '+(S.logPrefs[x[0]]!==false?'checked':'')+'>'+x[1]+'</label>'}).join('')+
+     '</div><div class="actions"><button type="button" class="btn primary grow" data-act="saveLogPrefs">حفظ الاختيارات</button><button type="button" class="btn" data-act="closeModal">إغلاق</button></div>';
+   openModal('اختيارات عرض سجل العمليات',html,'logPrefs');
+ }
+ function txTable(list){
+   if(!list.length)return '<div class="empty">مفيش عمليات مطابقة.</div>';
+   var cols=logColumns();
+   var rows=list.map(function(t){
+     var K=KINDS[t.kind]||{label:t.kind,dir:t.dir},w=S.wallets[t.wallet]||{};
+     var wn=w.name||t.walletName||'—',wnum=w.number||t.walletNumber||'';
+     var who=t.customer?('آجل: '+((S.customers[t.customer]&&S.customers[t.customer].name)||t.customerName||'')):'';
+     var cells=cols.map(function(c){
+       var v='';
+       if(c[0]==='date')v=esc(dmy(t.day||dayOf(new Date(t.ts))));
+       if(c[0]==='time')v=hhmm(t.ts);
+       if(c[0]==='kind')v='<span class="badge '+(t.kind==='deposit'?'bad':(t.kind==='withdraw'?'in':(K.dir==='in'?'in':'out')))+'">'+esc(K.label)+'</span>';
+       if(c[0]==='wallet')v=esc(wn)+(wnum?'<div class="hint"><bdi dir="ltr">'+esc(wnum)+'</bdi></div>':'');
+       if(c[0]==='amount')v=money(t.gross!=null?t.gross:t.amount);
+       if(c[0]==='fee')v=(+t.fee?money(t.fee):'—')+(+t.tfee?'<div class="hint">رسوم تحويل '+money(t.tfee)+'</div>':'');
+       if(c[0]==='net')v=((t.kind==='withdraw'||t.kind==='deposit')?money(t.net!=null?t.net:t.amount):'—');
+       if(c[0]==='customer')v=(t.customerName?esc(t.customerName):'')+(t.customerName&&t.phone?' · ':'')+(t.phone?'<bdi dir="ltr">'+esc(t.phone)+'</bdi>':'')+(who?'<div class="hint">'+esc(who)+'</div>':'')+(t.note?'<div class="hint">'+esc(t.note)+'</div>':'');
+       if(c[0]==='staff')v=esc(t.byName||'');
+       return '<td>'+v+'</td>';
+     }).join('');
+     var act='';
+     if(isOwner()||(staffUi('receiptEye',true)&&t.by===S.me.id)){act='<button class="eye-btn" type="button" title="عرض الوصل والتفاصيل" aria-label="عرض الوصل والتفاصيل" data-act="txDetails" data-day="'+esc(t.day)+'" data-id="'+esc(t.id)+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button> ';if(can('deleteTx')&&!t.void)act+='<button class="btn small danger" data-act="voidTx" data-day="'+esc(t.day)+'" data-id="'+esc(t.id)+'">حذف</button>'}
+     else if(t.void)act='<span class="badge bad">محذوفة</span>';
+     return '<tr class="'+(t.void?'void':'')+'">'+cells+'<td class="act">'+act+'</td></tr>';
+   }).join('');
+   return '<table class="tbl"><thead><tr>'+cols.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'<th>إجراءات</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ }
+ function renderTxLog(){
+   var q=String(S.logSearch||'').replace(/\s/g,'');
+   var all=S.tx.filter(function(t){return isOwner()||t.by===S.me.id});
+   var list=all.filter(function(t){return q?String(t.phone||'').replace(/\s/g,'').indexOf(q)!==-1:t.day===today()});
+   $('#logTitle').textContent=q?'نتائج البحث في سجل العمليات':(isOwner()?'عمليات النهارده (الكل)':'عملياتك النهارده');
+   var search=$('#logSearch');if(search&&search.value!==S.logSearch)search.value=S.logSearch;
+   $('#txLog').innerHTML=txTable(list.slice(0,100))+(list.length>100?'<p class="hint" style="padding:8px">أول 100 نتيجة. ضيّق البحث برقم الموبايل.</p>':'');
+ }
+ function txById(day,id){var t=S.days[day]&&S.days[day].items&&S.days[day].items[id];return t?Object.assign({id:id,day:day},t):null}
+ function showTxDetails(day,id){
+   var t=txById(day,id);if(!t||(!isOwner()&&(!staffUi('receiptEye',true)||t.by!==S.me.id)))return;
+   var w=S.wallets[t.wallet]||{},shop=(S.shop&&S.shop.name)||'المحل';
+   var details=[['اسم المحل',shop],['نوع العملية',(KINDS[t.kind]||{}).label||t.kind],['التاريخ',dmy(t.day)],['الوقت',hhmm(t.ts)],['رقم المحفظة',w.number||t.walletNumber||'—'],['المبلغ',fmt(t.gross!=null?t.gross:t.amount)+' ج.م'],['عمولة المحل',fmt(t.fee||0)+' ج.م']];
+   if(t.kind!=='withdraw')details.push(['رسوم التحويل',fmt(t.tfee||0)+' ج.م']);
+   details.push(['صافي الاستلام',fmt(t.kind==='withdraw'?(t.net!=null?t.net:t.amount):(t.gross!=null?t.gross:t.amount))+' ج.م']);
+   if(t.kind!=='withdraw'){details.push(['اسم العميل',t.customerName||'—']);details.push(['رقم العميل',t.phone||'—']);}
+   details.push(['الملاحظة',t.note||'—'],['سجلها',t.byName||'—']);
+   var html='<div class="receipt"><h2 style="text-align:center">'+esc(shop)+'</h2><p class="hint" style="text-align:center">إيصال تفاصيل العملية</p>'+details.map(function(x){return '<div class="receiptline"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div><div class="actions"><button class="btn primary grow" type="button" data-act="printReceipt" data-day="'+esc(day)+'" data-id="'+esc(id)+'">طباعة الوصل</button><button class="btn" type="button" data-act="closeModal">إغلاق</button></div>';
+   openModal('تفاصيل العملية',html,'txDetails');
+ }
+ function printTxReceipt(day,id){
+   var t=txById(day,id);if(!t||(!isOwner()&&(!staffUi('receiptEye',true)||t.by!==S.me.id)))return;
+   var w=S.wallets[t.wallet]||{},shop=(S.shop&&S.shop.name)||'المحل';
+   var rows=[['اسم المحل',shop],['نوع العملية',(KINDS[t.kind]||{}).label||t.kind],['التاريخ',dmy(t.day)],['الوقت',hhmm(t.ts)],['رقم المحفظة',w.number||t.walletNumber||'—'],['المبلغ',fmt(t.gross!=null?t.gross:t.amount)+' ج.م'],['عمولة المحل',fmt(t.fee||0)+' ج.م']];
+   if(t.kind!=='withdraw')rows.push(['رسوم التحويل',fmt(t.tfee||0)+' ج.م']);
+   rows.push(['صافي الاستلام',fmt(t.kind==='withdraw'?(t.net!=null?t.net:t.amount):(t.gross!=null?t.gross:t.amount))+' ج.م']);
+   if(t.kind!=='withdraw'){rows.push(['اسم العميل',t.customerName||'—']);rows.push(['رقم العميل',t.phone||'—']);}
+   rows.push(['الملاحظة',t.note||'—'],['الموظف',t.byName||'—']);
+   var win=window.open('','_blank');if(!win)return toast('اسمح بفتح النوافذ المنبثقة لطباعة الوصل.','bad');
+   win.document.write('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>إيصال</title><style>body{font:16px Arial;padding:24px;max-width:420px;margin:auto;color:#111}h2{text-align:center}.r{display:flex;justify-content:space-between;gap:15px;border-bottom:1px dashed #aaa;padding:9px 0}b{max-width:60%;text-align:left;overflow-wrap:anywhere}</style><h2>'+esc(shop)+'</h2><p style="text-align:center">إيصال تفاصيل العملية</p>'+rows.map(function(x){return '<div class="r"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'<p style="text-align:center;margin-top:24px">شكراً لتعاملكم معنا</p><script>window.onload=function(){window.print()}<\/script></html>');
+   win.document.close();
+ }
+/* ---------- wallets panel ---------- */
+function meter(used,limit){
+  if(!(limit>0))return '<div class="lim"><div class="l"><span>—</span><span class="muted">بلا حد</span></div></div>';
+  var pct=Math.min(100,used/limit*100);
+  var cls=used>=limit?'bad':(used>=limit*0.8?'warn':'');
+  return '<div class="meter '+cls+'" role="progressbar" aria-valuemin="0" aria-valuemax="'+limit+'" aria-valuenow="'+Math.min(used,limit)+'"><i style="width:'+pct.toFixed(1)+'%"></i></div>';
+}
+function limRow(label,used,limit){
+  var rem=limit>0?Math.max(0,limit-used):null;
+  return '<div class="lim"><div class="l"><span>'+esc(label)+'</span><span>'+money(used)+(limit>0?' من '+money(limit):'')+'</span></div>'+meter(used,limit)
+    +(limit>0?'<div class="hint">المتبقي '+money(rem)+'</div>':'<div class="hint">مفيش حد متسجّل</div>')+'</div>';
+}
+function showWalletQuickTotal(){
+  if(!(isOwner()||staffUi('walletQuickButton',false)))return;
+  var total=0;
+  walletList(true).forEach(function(w){
+    var st=S.ws[w.id];
+    if(st)total+=Number(st.bal)||0;
+  });
+  openModal('إجمالي أرصدة المحافظ',
+    '<div class="tile accent" style="text-align:center;padding:26px">'
+    +'<div class="v" style="font-size:32px;margin:0">'+money(total)+' <small>ج.م</small></div></div>'
+    +'<div class="actions"><button type="button" class="btn primary grow" data-act="closeModal">إغلاق</button></div>');
+}
+function refreshWallets(){
+  $('#walletNewBtn').hidden=!isOwner();
+  var ws=walletList(false),total=0;
+  ws.forEach(function(w){if(w.active!==false)total+=S.ws[w.id].bal});
+  var inToday=0,outToday=0;
+  ws.forEach(function(w){if(w.active!==false){inToday+=S.ws[w.id].dIn;outToday+=S.ws[w.id].dOut}});
+  $('#walletTiles').innerHTML=(isOwner()||staffUi('walletTotals',false)?'<div class="tile accent"><div class="k">إجمالي أرصدة المحافظ</div><div class="v">'+money(total)+'</div></div>':'')
+   +'<div class="tile"><div class="k">وارد النهارده</div><div class="v">'+money(inToday)+'</div></div>'
+   +'<div class="tile"><div class="k">صادر النهارده</div><div class="v">'+money(outToday)+'</div></div>'
+   +'<div class="tile"><div class="k">عدد المحافظ</div><div class="v">'+ws.filter(function(w){return w.active!==false}).length+'</div></div>';
+  if(!ws.length){$('#walletsBody').innerHTML='<div class="card empty" style="grid-column:1/-1">لسه مفيش محافظ. '+(isOwner()?'اضغط "محفظة جديدة" وسجّل الرقم والرصيد والليمت.':'المدير هو اللي يضيفها.')+'</div>';return}
+  $('#walletsBody').innerHTML=ws.map(function(w){
+    var st=S.ws[w.id];
+    var walletTone=S.kind==='withdraw'?'withdraw':'deposit';
+    return '<article class="card wcard wallet-card"><div class="wallet-card-head"><div class="wallet-card-title">'
+      +'<span class="wallet-index">★</span><div><b>'+esc(w.name)+'</b><div class="hint">'+(w.number?'<bdi dir="ltr">'+esc(w.number)+'</bdi>':'بدون رقم مسجل')+'</div></div>'
+      +(w.active===false?'<span class="badge mute">موقوفة</span>':'')+'</div>'
+      +(isOwner()?'<div class="actions"><button class="btn small" data-act="walletEdit" data-id="'+esc(w.id)+'">تعديل</button><button class="btn small danger" data-act="deleteWallet" data-id="'+esc(w.id)+'">حذف</button></div>':'')+'</div>'
+      +'<div class="wallet-balance-box"><div class="hint">الرصيد الحالي</div><div class="bal">'+money(st.bal)+' <span class="hint">ج.م</span></div></div>'
+      +'<div class="wallet-limits-grid">'
+      +'<div class="wallet-limit-box">'+limRow('دخول اليوم',st.dIn,+w.dayIn||0)+'</div>'
+      +'<div class="wallet-limit-box">'+limRow('خروج اليوم',st.dOut,+w.dayOut||0)+'</div>'
+      +'<div class="wallet-limit-box">'+limRow('دخول الشهر',st.mIn,+w.monthIn||0)+'</div>'
+      +'<div class="wallet-limit-box">'+limRow('خروج الشهر',st.mOut,+w.monthOut||0)+'</div>'
+      +'</div></article>';
+  }).join('');
+}
+function walletForm(id){
+  var w=id?S.wallets[id]:{name:'',number:'',balance0:0,dayIn:'',dayOut:'',monthIn:'',monthOut:'',active:true};
+  var v=function(x){return x===0||x?esc(x):''};
+  openModal(id?'تعديل المحفظة':'محفظة جديدة',
+   '<form id="walletForm" class="form" data-id="'+esc(id||'')+'" novalidate>'
+   +'<label>اسم المحفظة<input name="name" value="'+v(w.name)+'" placeholder="مثلا: محفظة 1" required></label>'
+   +'<label>رقم المحفظة<input name="number" class="ltr" inputmode="tel" value="'+v(w.number)+'"></label>'
+   +'<label>رصيد البداية (ج.م)<input name="balance0" type="number" inputmode="decimal" step="any" value="'+v(w.balance0)+'"></label>'
+   +(id&&isOwner()?'<label>الرصيد الفعلي الموجود في المحفظة الآن (ج.م)<input name="currentBalance" type="number" inputmode="decimal" step="any" value="'+v((S.ws[id]&&S.ws[id].bal)||0)+'"></label><p class="hint">اكتب الرصيد الموجود فعليًا في المحفظة الآن. سيتم تسجيل فرق التسوية منفصلًا عن رصيد البداية، وتحديث الليمت اليومي والشهري الحاليين دون حذف أو تعديل سجل العمليات.</p>':'<p class="hint">رصيد البداية هو الرصيد الذي بدأت به المحفظة أول مرة. التسويات اللاحقة لا تغيّره.</p>')
+   +'<h3>الليمت (سيبه فاضي لو مفيش حد)</h3>'
+   +'<div class="row2"><label>وارد يومي<input name="dayIn" type="number" inputmode="decimal" step="any" value="'+v(w.dayIn)+'"></label><label>صادر يومي<input name="dayOut" type="number" inputmode="decimal" step="any" value="'+v(w.dayOut)+'"></label></div>'
+   +'<div class="row2"><label>وارد شهري<input name="monthIn" type="number" inputmode="decimal" step="any" value="'+v(w.monthIn)+'"></label><label>صادر شهري<input name="monthOut" type="number" inputmode="decimal" step="any" value="'+v(w.monthOut)+'"></label></div>'
+   +'<p class="hint">الوارد = فلوس داخلة المحفظة (سحب العملاء والتغذية). الصادر = فلوس خارجة (إيداع العملاء والتحويلات). خد الأرقام من حساب المحفظة نفسه.</p>'
+   +'<label class="check"><input type="checkbox" name="active"'+(w.active!==false?' checked':'')+'> المحفظة شغالة</label>'
+   +'<div class="actions"><button class="btn primary grow" type="submit">حفظ</button><button class="btn" type="button" data-act="closeModal">إلغاء</button></div></form>');
+}
+function confirmDeleteWallet(wid){
+  if(!isOwner())return toast('حذف المحافظ متاح لصاحب الحساب فقط.','bad');
+  var w=S.wallets[wid];
+  if(!w)return toast('المحفظة غير موجودة.','bad');
+  var related=0;
+  Object.keys(S.days).forEach(function(day){
+    var items=(S.days[day]&&S.days[day].items)||{};
+    Object.keys(items).forEach(function(id){var t=items[id];if(t&&(t.wallet===wid||t.transferTo===wid))related++;});
+  });
+  openModal('حذف المحفظة بالكامل',
+    '<div class="tile" style="background:var(--bad-bg);border-color:var(--bad);padding:14px">'
+    +'<b>تحذير: الحذف نهائي ولا يمكن التراجع عنه.</b>'
+    +'<p style="margin-top:8px">سيتم حذف المحفظة <b>'+esc(w.name)+'</b>'+(w.number?' رقم <bdi dir="ltr">'+esc(w.number)+'</bdi>':'')+' وكل عمليات السحب والإيداع والتحويلات المرتبطة بها ('+related+' سجلًا)، ثم إعادة احتساب أرصدة باقي المحافظ.</p>'
+    +'<p style="margin-top:8px">لن يتم حذف العمليات غير المرتبطة بالمحفظة.</p></div>'
+    +'<div class="actions"><button class="btn danger grow" type="button" data-act="deleteWalletConfirm" data-id="'+esc(wid)+'">تأكيد الحذف النهائي</button>'
+    +'<button class="btn" type="button" data-act="closeModal">إلغاء</button></div>');
+}
+async function deleteWalletCompletely(wid){
+  if(!isOwner())throw new Error('حذف المحافظ متاح لصاحب الحساب فقط.');
+  if(!S.wallets[wid])throw new Error('المحفظة غير موجودة.');
+  /* Delete every transaction where this wallet is either the source or an internal-transfer destination. */
+  var days=Object.keys(S.days);
+  for(var i=0;i<days.length;i++){
+    var day=days[i],cached=(S.days[day]&&S.days[day].items)||{};
+    var hasMatch=Object.keys(cached).some(function(id){var t=cached[id];return t&&(t.wallet===wid||t.transferTo===wid)});
+    if(!hasMatch)continue;
+    await enqueue('day:'+day,async function(){
+      var ref=S.db.doc('days/'+day),snap=await ref.get();
+      var data=snap.data()||{},items=Object.assign({},data.items||{}),changed=false;
+      Object.keys(items).forEach(function(id){var t=items[id];if(t&&(t.wallet===wid||t.transferTo===wid)){delete items[id];changed=true}});
+      if(changed){
+        await ref.set(Object.assign({},data,{items:items}));
+        if(!S.days[day])S.days[day]={};
+        S.days[day]=Object.assign({},S.days[day],{items:items});
+      }
+    });
+  }
+  await S.db.doc('wallets/'+wid).delete();
+  delete S.wallets[wid];
+  recompute();
+}
+async function runDeleteWallet(wid){
+  try{
+    await deleteWalletCompletely(wid);
+    closeModal();
+    toast('تم حذف المحفظة وكل سجلاتها وإعادة احتساب الأرصدة.');
+    refresh();
+  }catch(e){saveErr(e)}
+}
+
+async function saveWallet(f){
+  var name=f.elements.name.value.trim();
+  if(!name)return toast('اكتب اسم المحفظة.','bad');
+  var num=function(n){var x=parseFloat(f.elements[n].value);return x>=0?x:0};
+  var balance0=parseFloat(f.elements.balance0.value)||0;
+  var balanceAdjust=f.dataset.id?(+S.wallets[f.dataset.id].balanceAdjust||0):0;
+  var limitAdjustments=f.dataset.id?Object.assign({},S.wallets[f.dataset.id].limitAdjustments||{}):{};
+  if(f.dataset.id&&isOwner()&&f.elements.currentBalance){
+    var desired=parseFloat(f.elements.currentBalance.value);
+    if(!Number.isFinite(desired))return toast('اكتب الرصيد الفعلي الموجود في المحفظة بشكل صحيح.','bad');
+    var current=S.ws[f.dataset.id]&&Number(S.ws[f.dataset.id].bal);
+    if(!Number.isFinite(current))return toast('تعذر قراءة الرصيد الحالي للمحفظة. حدّث الصفحة وحاول مرة أخرى.','bad');
+    var delta=desired-current;
+    balanceAdjust+=delta;
+    var td=today(),mo=td.slice(0,7);
+    if(limitAdjustments.day!==td){
+      limitAdjustments.day=td;limitAdjustments.dayIn=0;limitAdjustments.dayOut=0;
+    }
+    if(limitAdjustments.month!==mo){
+      limitAdjustments.month=mo;limitAdjustments.monthIn=0;limitAdjustments.monthOut=0;
+    }
+    if(delta<0){
+      limitAdjustments.dayOut=(+limitAdjustments.dayOut||0)+Math.abs(delta);
+      limitAdjustments.monthOut=(+limitAdjustments.monthOut||0)+Math.abs(delta);
+    }else if(delta>0){
+      limitAdjustments.dayIn=(+limitAdjustments.dayIn||0)+delta;
+      limitAdjustments.monthIn=(+limitAdjustments.monthIn||0)+delta;
+    }
+  }
+  var data={name:name,number:f.elements.number.value.trim(),balance0:balance0,
+    balanceAdjust:balanceAdjust,limitAdjustments:limitAdjustments,
+    dayIn:num('dayIn'),dayOut:num('dayOut'),monthIn:num('monthIn'),monthOut:num('monthOut'),active:f.elements.active.checked};
+  var id=f.dataset.id;
+  try{
+    if(id)await S.db.doc('wallets/'+id).set(data);
+    else await S.db.collection('wallets').doc().set(data);
+    closeModal();toast('اتحفظت المحفظة.');
+  }catch(e){saveErr(e)}
+}
+
+/* ---------- credit customers ---------- */
+function lastActivity(cid){
+  var t=0;
+  S.tx.forEach(function(x){if(x.customer===cid&&!x.void&&x.ts>t)t=x.ts});
+  for(var l in S.ledger){var e=S.ledger[l];if(e.customer===cid&&!e.void&&e.ts>t)t=e.ts}
+  return t;
+}
+function refreshCredit(){
+  var list=customerList(),total=0,debtors=0,creditors=0;
+  list.forEach(function(c){var b=S.cb[c.id]||0;if(b>0){total+=b;debtors++}else if(b<0)creditors++});
+  $('#creditTiles').innerHTML=((isOwner()||staffUi('creditTotal',false))?'<div class="tile accent"><div class="k">إجمالي الآجل المستحق</div><div class="v">'+money(total)+'</div></div>':'')
+   +'<div class="tile customer-total-tile"><div class="k">إجمالي العملاء</div><div class="v">'+list.length+'</div></div>'
+   +'<div class="tile customer-owes-tile"><div class="k">عملاء عليهم فلوس</div><div class="v">'+debtors+'</div></div>'
+   +'<div class="tile customer-credit-tile"><div class="k">عملاء ليهم فلوس</div><div class="v">'+creditors+'</div></div>';
+  var creditFilter=$('#creditFilter');if(creditFilter)creditFilter.value=S.creditFilter||'all';
+  var q=S.custQ.trim().toLowerCase();
+  if(q)list=list.filter(function(c){return String(c.name).toLowerCase().indexOf(q)>-1||String(c.phone||'').indexOf(q)>-1});
+  if(S.creditFilter==='owes')list=list.filter(function(c){return (S.cb[c.id]||0)>0});
+  if(S.creditFilter==='credit')list=list.filter(function(c){return (S.cb[c.id]||0)<0});
+  list.sort(function(a,b){return (S.cb[b.id]||0)-(S.cb[a.id]||0)});
+  if(!list.length){$('#creditBody').innerHTML='<div class="empty">'+(S.custQ?'مفيش عميل بالاسم ده.':'لسه مفيش عملاء آجل. اضغط "عميل آجل" وضيف أول عميل.')+'</div>';return}
+  $('#creditBody').innerHTML='<div class="credit-grid">'+list.map(function(c){
+    var b=S.cb[c.id]||0,la=lastActivity(c.id);
+    return '<button class="item credit-card '+(b>0?'owes-card':(b<0?'credit-card-balance':'settled-card'))+'" data-act="stmt" data-id="'+esc(c.id)+'"><div class="credit-card-main"><div class="n">'+esc(c.name)+'</div>'
+      +'</div>'
+      +'<div class="credit-amount '+(b>0?'owes':(b<0?'credit':'settled'))+'"><b>'+(b>0?'عليه':(b<0?'له':'مسدّد'))+'</b> '+fmt(Math.abs(b))+' <small>ج.م</small></div></button>';
+  }).join('')+'</div>';
+}
+function openStatement(cid){
+  var c=S.customers[cid];
+  if(!c){closeModal();return}
+  var bal=S.cb[cid]||0,items=[];
+  S.tx.forEach(function(t){
+    if(t.customer!==cid)return;
+    items.push({ts:t.ts,void:t.void,txId:t.id,day:t.day,txt:(KINDS[t.kind]?KINDS[t.kind].label:t.kind)+' — '+((S.wallets[t.wallet]&&S.wallets[t.wallet].name)||t.walletName||''),note:t.note||'',amt:(+t.amount||0)+(+t.fee||0),by:t.byName});
+  });
+  for(var id in S.ledger){
+    var e=S.ledger[id];
+    if(e.customer!==cid||e.void)continue;
+    items.push({ts:e.ts,void:e.void,txt:(e.type==='debt'?'دين':'سداد'),note:e.note||'',amt:e.type==='debt'?(+e.amount||0):-(+e.amount||0),by:e.byName,led:id});
+  }
+  items.sort(function(a,b){return b.ts-a.ts});
+  var rows=items.length?'<div class="scroll"><table class="tbl"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>الموظف</th><th>الملاحظة</th><th></th></tr></thead><tbody>'
+    +items.map(function(i){
+      var d=new Date(i.ts),act='',parts=String(i.txt||'').split(' — ');
+      var statement=parts.shift()||'',note=i.note||parts.join(' — ');
+      if(i.led&&!i.void&&can('deleteTx'))act='<button class="btn small danger" data-act="voidLed" data-id="'+esc(i.led)+'">حذف</button>';else if(i.txId&&can('deleteTx'))act='<button class="btn small danger" data-act="voidTx" data-day="'+esc(i.day)+'" data-id="'+esc(i.txId)+'">حذف</button>';
+      else if(i.void)act='<span class="badge bad">محذوفة</span>';
+      return '<tr class="'+(i.void?'void':'')+'"><td>'+esc(dmy(dayOf(d)))+' '+hhmm(i.ts)+'</td><td>'+esc(statement)+'</td><td><span class="credit-amount '+(i.amt>0?'owes':(i.amt<0?'credit':'settled'))+'"><b>'+(i.amt>0?'عليه':(i.amt<0?'له':'مسدّد'))+'</b> '+fmt(Math.abs(i.amt))+'</span></td><td>'+esc(i.by||'')+'</td><td>'+esc(note||'—')+'</td><td class="act">'+act+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'<div class="empty">مفيش حركة لسه.</div>';
+  openModal(c.name+(c.phone?' · '+c.phone:''),
+    '<div class="tile accent"><div class="k">رصيد العميل</div><div class="v credit-balance-summary"><span class="credit-amount '+(bal>0?'owes':(bal<0?'credit':'settled'))+'">'+fmt(Math.abs(bal))+' <small>ج.م</small></span><span class="credit-balance-label">'+(bal>0?'عليه للمحل':(bal<0?'له عند المحل':'حسابه مسدد'))+'</span></div>'
+    +'<div class="hint">'+(staffUi('creditLimitField',false)?(+c.creditLimit>0?'حد الآجل '+fmt(c.creditLimit)+' ج.م':'بدون حد آجل'):'')+'</div></div>'
+    +'<div class="actions"><button class="btn primary grow ledger-receive" data-act="payNew" data-id="'+esc(cid)+'" data-type="payment">إستلام</button>'
+    +'<button class="btn grow ledger-pay" data-act="payNew" data-id="'+esc(cid)+'" data-type="debt">دفع</button>'
+    +(isOwner()||staffUi('creditEdit',false)?'<button class="btn" data-act="custEdit" data-id="'+esc(cid)+'">تعديل</button>':'')
+    +(isOwner()||staffUi('deleteCustomer',false)?'<button class="btn danger" data-act="deleteCustomer" data-id="'+esc(cid)+'">حذف العميل بالكامل</button>':'')+'</div>'+rows,'stmt');
+  S.stmt=cid;
+}
+
+function confirmDeleteCustomer(cid){
+  var c=S.customers[cid];
+  if(!c)return;
+  if(!(isOwner()||staffUi('deleteCustomer',false)))return toast('ليس لديك صلاحية حذف العميل.','bad');
+  openModal('حذف العميل بالكامل',
+    '<div class="tile" style="background:var(--bad-bg);border-color:var(--bad);padding:14px">'
+    +'<b>تحذير: الحذف نهائي ولا يمكن التراجع عنه.</b>'
+    +'<p style="margin-top:8px">سيتم حذف العميل <b>'+esc(c.name)+'</b> وكل ما يخصه من سجل الديون والسداد وعمليات السحب والإيداع المرتبطة به.</p>'
+    +'<p style="margin-top:8px">سيتم إعادة احتساب أرصدة المحافظ بعد حذف عملياته.</p></div>'
+    +'<div class="actions"><button class="btn danger grow" type="button" data-act="deleteCustomerConfirm" data-id="'+esc(cid)+'">تأكيد الحذف النهائي</button>'
+    +'<button class="btn" type="button" data-act="stmt" data-id="'+esc(cid)+'">رجوع</button></div>');
+}
+async function deleteCustomerCompletely(cid){
+  if(!(isOwner()||staffUi('deleteCustomer',false)))throw new Error('ليس لديك صلاحية حذف العميل.');
+  var c=S.customers[cid];
+  if(!c)throw new Error('العميل غير موجود.');
+  /* Remove every historical transaction linked to this customer from its day document,
+     while preserving unrelated transactions in the same day. */
+  var days=Object.keys(S.days);
+  for(var i=0;i<days.length;i++){
+    var day=days[i];
+    var cached=(S.days[day]&&S.days[day].items)||{};
+    var hasMatch=Object.keys(cached).some(function(id){return cached[id]&&cached[id].customer===cid});
+    if(!hasMatch)continue;
+    await enqueue('day:'+day,async function(){
+      var ref=S.db.doc('days/'+day),snap=await ref.get();
+      var data=snap.data()||{},items=Object.assign({},data.items||{}),changed=false;
+      Object.keys(items).forEach(function(id){
+        if(items[id]&&items[id].customer===cid){delete items[id];changed=true}
+      });
+      if(changed){
+        await ref.set(Object.assign({},data,{items:items}));
+        if(!S.days[day])S.days[day]={};
+        S.days[day]=Object.assign({},S.days[day],{items:items});
+      }
+    });
+  }
+  /* Remove all debt and repayment entries for this customer. */
+  var ledgerIds=Object.keys(S.ledger).filter(function(id){
+    return S.ledger[id]&&S.ledger[id].customer===cid;
+  });
+  for(var j=0;j<ledgerIds.length;j++){
+    await S.db.doc('ledger/'+ledgerIds[j]).delete();
+    delete S.ledger[ledgerIds[j]];
+  }
+  await S.db.doc('customers/'+cid).delete();
+  delete S.customers[cid];
+  recompute();
+}
+async function runDeleteCustomer(cid){
+  try{
+    await deleteCustomerCompletely(cid);
+    closeModal();
+    S.stmt=null;
+    toast('تم حذف العميل وكل سجلاته وإعادة احتساب الأرصدة.');
+    refresh();
+  }catch(e){
+    saveErr(e);
+  }
+}
+
+function ledgerForm(cid,type){
+  var c=S.customers[cid];
+  S.modalKind='form';S.stmt=null;
+  openModal((type==='payment'?'سداد من ':'دين على ')+c.name,
+   '<form id="ledgerForm" class="form" data-cid="'+esc(cid)+'" data-type="'+type+'" novalidate>'
+   +'<label>المبلغ (ج.م)<input name="amount" type="number" inputmode="decimal" min="0" step="any" required></label>'
+   +'<label>ملاحظة (اختياري)<input name="note" maxlength="120"></label>'
+   +'<div class="actions"><button class="btn primary grow '+(type==='payment'?'ledger-receive':'ledger-pay')+'" type="submit">'+(type==='payment'?'إستلام':'دفع')+'</button><button class="btn" type="button" data-act="stmt" data-id="'+esc(cid)+'">رجوع</button></div></form>');
+}
+async function saveLedger(f){
+  prepareSaveBell();
+  var amount=parseFloat(f.elements.amount.value);
+  if(!(amount>0))return toast('اكتب مبلغ صحيح.','bad');
+  var now=Date.now(),cid=f.dataset.cid;
+  try{
+    await S.db.collection('ledger').doc().set({customer:cid,type:f.dataset.type,amount:amount,note:f.elements.note.value.trim(),ts:now,day:dayOf(new Date(now)),by:S.me.id,byName:S.me.name});
+    playSaveSound(f.dataset.type==='payment'?'payment':'debt');
+    toast('اتسجّل.');
+    openStatement(cid);
+  }catch(e){saveErr(e)}
+}
+function custForm(id){
+  var c=id?S.customers[id]:{name:'',phone:'',creditLimit:''};
+  S.stmt=null;
+  openModal(id?'تعديل العميل':'عميل آجل جديد',
+   '<form id="custForm" class="form" data-id="'+esc(id||'')+'" novalidate>'
+   +'<label>الاسم<input name="name" value="'+esc(c.name)+'" required></label>'
+   +'<label>رقم الموبايل<input name="phone" class="ltr" inputmode="tel" value="'+esc(c.phone||'')+'"></label>'
+   +(id&&staffUi('creditLimitField',false)?'<label>أقصى مبلغ آجل (ج.م)<input name="limit" type="number" inputmode="decimal" min="0" step="any" value="'+esc(c.creditLimit||'')+'" placeholder="سيبه فاضي لو مفيش حد"></label>':'')
+   +'<div class="actions"><button class="btn primary grow" type="submit">حفظ</button><button class="btn" type="button" data-act="'+(id?'stmt':'closeModal')+'" data-id="'+esc(id||'')+'">إلغاء</button></div></form>');
+}
+async function saveCust(f){
+  var name=f.elements.name.value.trim();
+  if(!name)return toast('اكتب اسم العميل.','bad');
+  var id=f.dataset.id;
+  var data={name:name,phone:f.elements.phone.value.trim(),creditLimit:(f.elements.limit?Math.max(0,parseFloat(f.elements.limit.value)||0):(id?(+S.customers[id].creditLimit||0):0))};
+  try{
+    if(id){await S.db.doc('customers/'+id).set(data);toast('اتحفظ.');openStatement(id)}
+    else{await S.db.collection('customers').doc().set(data);toast('اتضاف العميل.');closeModal()}
+  }catch(e){saveErr(e)}
+}
+
+/* ---------- reports ---------- */
+function rangeBounds(){
+  var t=new Date(),f,to,r=S.range;
+  if(r==='today'){f=to=today()}
+  else if(r==='yesterday'){var y=new Date(t);y.setDate(t.getDate()-1);f=to=dayOf(y)}
+  else if(r==='week'){var w=new Date(t);w.setDate(t.getDate()-6);f=dayOf(w);to=today()}
+  else if(r==='month'){f=today().slice(0,8)+'01';to=today()}
+  else{f=S.from||today();to=S.to||f;if(to<f){var x=f;f=to;to=x}}
+  return [f,to];
+}
+var RANGES=[['today','النهارده'],['yesterday','إمبارح'],['week','آخر 7 أيام'],['month','الشهر ده'],['custom','فترة محددة']];
+function refreshReports(){
+  var seg=$('#rangeSeg');
+  seg.innerHTML=RANGES.map(function(r){return '<button type="button" data-act="range" data-v="'+r[0]+'" aria-pressed="'+(S.range===r[0])+'">'+r[1]+'</button>'}).join('');
+  $('#customRange').hidden=S.range!=='custom';
+  var b=rangeBounds(),f=b[0],to=b[1];
+  var inRange=S.tx.filter(function(t){return t.day>=f&&t.day<=to});
+  var live=inRange.filter(function(t){return !t.void});
+  var wd=0,dp=0,fees=0,tfs=0,credit=0,pay=0;
+  live.forEach(function(t){
+    var a=+t.amount||0;
+    if(t.kind==='withdraw')wd+=a;else if(t.kind==='deposit')dp+=a;
+    fees+=+t.fee||0;
+    tfs+=+t.tfee||0;
+    if(t.customer)credit+=a+(+t.fee||0);
+  });
+  for(var l in S.ledger){var e=S.ledger[l];if(!e.void&&e.type==='payment'&&e.day>=f&&e.day<=to)pay+=+e.amount||0}
+  var byW={},byE={};
+  live.forEach(function(t){
+    var a=+t.amount||0,inn=t.dir==='in';
+    var w=byW[t.wallet]||(byW[t.wallet]={n:0,i:0,o:0,f:0});
+    w.n++;if(inn)w.i+=a;else w.o+=a;w.f+=+t.fee||0;
+    var e2=byE[t.by]||(byE[t.by]={n:0,i:0,o:0,f:0,c:0,name:t.byName});
+    e2.n++;if(inn)e2.i+=a;else e2.o+=a;e2.f+=+t.fee||0;if(t.customer)e2.c+=a+(+t.fee||0);
+  });
+  var wRows=Object.keys(byW).map(function(id){var w=byW[id];return '<tr><td>'+esc((S.wallets[id]&&S.wallets[id].name)||'—')+'</td><td>'+w.n+'</td><td>'+money(w.i)+'</td><td>'+money(w.o)+'</td><td>'+money(w.f)+'</td></tr>'}).join('');
+  var eRows=Object.keys(byE).map(function(id){var e3=byE[id];return '<tr><td>'+esc((S.staff[id]&&S.staff[id].name)||e3.name||'—')+'</td><td>'+e3.n+'</td><td>'+money(e3.i)+'</td><td>'+money(e3.o)+'</td><td>'+money(e3.f)+'</td><td>'+money(e3.c)+'</td></tr>'}).join('');
+  var shown=inRange.slice(0,200);
+  $('#repBody').innerHTML=
+    '<p class="hint" style="margin-bottom:10px">من '+esc(dmy(f))+' إلى '+esc(dmy(to))+' · العمليات الملغية مش داخلة في الأرقام</p>'
+   +'<div class="tiles"><div class="tile"><div class="k">إجمالي السحب</div><div class="v">'+money(wd)+'</div></div>'
+   +'<div class="tile"><div class="k">إجمالي الإيداع</div><div class="v">'+money(dp)+'</div></div>'
+   +'<div class="tile accent"><div class="k">العمولات</div><div class="v">'+money(fees)+'</div></div>'
+   +'<div class="tile"><div class="k">رسوم تحويل المحفظة</div><div class="v">'+money(tfs)+'</div></div>'
+   +'<div class="tile"><div class="k">صافي الربح (عمولات − رسوم)</div><div class="v">'+money(fees-tfs)+'</div></div>'
+   +'<div class="tile"><div class="k">عدد العمليات</div><div class="v">'+live.length+'</div></div>'
+   +'<div class="tile"><div class="k">آجل جديد</div><div class="v">'+money(credit)+'</div></div>'
+   +'<div class="tile"><div class="k">سداد آجل مستلم</div><div class="v">'+money(pay)+'</div></div></div>'
+   +'<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:16px">'
+   +'<div class="card"><div class="cardhead"><h2>حسب المحفظة</h2></div><div class="scroll">'+(wRows?'<table class="tbl"><thead><tr><th>المحفظة</th><th>العدد</th><th>وارد</th><th>صادر</th><th>عمولة</th></tr></thead><tbody>'+wRows+'</tbody></table>':'<div class="empty">مفيش عمليات في الفترة دي.</div>')+'</div></div>'
+   +'<div class="card"><div class="cardhead"><h2>حسب الموظف</h2></div><div class="scroll">'+(eRows?'<table class="tbl"><thead><tr><th>الموظف</th><th>العدد</th><th>وارد</th><th>صادر</th><th>عمولة</th><th>آجل</th></tr></thead><tbody>'+eRows+'</tbody></table>':'<div class="empty">مفيش عمليات في الفترة دي.</div>')+'</div></div></div>'
+   +'<div class="card"><div class="cardhead"><h2>سجل العمليات</h2></div><div class="scroll">'+txTable(shown,{showDay:true})+'</div>'
+   +(inRange.length>200?'<p class="hint" style="padding-top:8px">عرض أول 200 من '+inRange.length+'. ضيّق الفترة أو استخدم التصدير.</p>':'')+'</div>';
+}
+function csvCell(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+async function exportCsv(){
+  var b=rangeBounds(),f=b[0],to=b[1];
+  var rows=[['التاريخ','الوقت','العملية','المحفظة','المستلم','العمولة','صافي العميل','رسوم التحويل','رقم العميل','عميل آجل','الموظف','ملاحظة','الحالة']];
+  S.tx.filter(function(t){return t.day>=f&&t.day<=to}).slice().reverse().forEach(function(t){
+    rows.push([t.day,hhmm(t.ts),(KINDS[t.kind]||{}).label||t.kind,(S.wallets[t.wallet]&&S.wallets[t.wallet].name)||t.walletName||'',(t.gross!=null?t.gross:t.amount),t.fee||0,(t.net!=null?t.net:t.amount),t.tfee||0,t.phone||'',(S.customers[t.customer]&&S.customers[t.customer].name)||t.customerName||'',t.byName||'',t.note||'',t.void?'ملغية':'سليمة']);
+  });
+  var csv='﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
+  try{
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='transactions-'+f+'_'+to+'.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  }catch(e){toast('مقدرناش نصدّر الملف.','bad')}
+}
+
+/* ---------- staff ---------- */
+function refreshStaff(){
+  var ids=Object.keys(S.staff).sort(function(a,b){
+    var x=S.staff[a],y=S.staff[b];
+    if(x.role!==y.role)return x.role==='owner'?-1:1;
+    return String(x.name).localeCompare(String(y.name),'ar');
+  });
+  $('#staffBody').innerHTML=ids.map(function(id){
+    var s=S.staff[id],chips='';
+    if(s.role==='owner')chips='<span class="badge in">كل الصلاحيات</span>';
+    else PERMS.forEach(function(p){if(s.perms&&s.perms[p[0]])chips+='<span class="badge out">'+esc(p[1])+'</span>'});
+    if(s.role!=='owner'&&!chips)chips='<span class="badge mute">من غير صلاحيات</span>';
+    return '<button class="item" data-act="staffEdit" data-id="'+esc(id)+'"><div><div class="n">'+esc(s.name)+(s.active===false?' <span class="badge bad">موقوف</span>':'')+(id===S.me.id?' <span class="badge mute">أنت</span>':'')+'</div>'
+      +'<div class="chips">'+chips+'</div></div><span class="btn small">تعديل</span></button>';
+  }).join('');
+}
+function staffForm(id){
+  var s=id?S.staff[id]:{name:'',role:'staff',perms:{tx:true},active:true};
+  var p=s.perms||{};
+  var perms=PERMS.map(function(x){
+    return '<label class="perm-option"><span>'+esc(x[1])+'</span><input type="checkbox" name="perm_'+x[0]+'"'+(p[x[0]]||s.role==='owner'?' checked':'')+'><i aria-hidden="true"></i></label>';
+  }).join('');
+  var ui=s.ui||{};
+  var uiOptions=[['receiptEye','إظهار عين عرض وطباعة الوصل',true],['creditLimitField','إظهار أقصى حد آجل للعميل',false],['creditEdit','السماح بتعديل بيانات العميل',false],['creditTotal','إظهار إجمالي الآجل المستحق',false],['walletTotals','إظهار رصيد المحفظة',false],['walletQuickButton','إظهار زر إجمالي رصيد المحافظ',false],['deleteCustomer','إظهار حذف عملاء الأجل',false]];
+  var uiHtml=uiOptions.map(function(x){return '<label class="perm-option"><span>'+esc(x[1])+'</span><input type="checkbox" name="ui_'+x[0]+'"'+((ui[x[0]]===undefined?x[2]:ui[x[0]])?' checked':'')+'><i aria-hidden="true"></i></label>'}).join('');
+  openModal(id?'تعديل موظف':'موظف جديد',
+   '<form id="staffForm" class="form staff-form" data-id="'+esc(id||'')+'" novalidate>'
+   +'<label>الاسم<input name="name" value="'+esc(s.name)+'" required></label>'
+   +'<label>الرقم السري (4 إلى 6 أرقام)<input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="'+(id?'سيبه فاضي لو مش هتغيّره':'')+'"></label>'
+   +'<label class="staff-owner-option"><input type="checkbox" name="owner"'+(s.role==='owner'?' checked':'')+'><span><b>مدير (كل الصلاحيات)</b><small>تفعيل هذا الاختيار يمنح الحساب جميع الصلاحيات تلقائيًا</small></span></label>'
+   +'<section class="permission-section access-section"><div class="permission-heading"><b>صلاحيات الوصول</b><small>حدد الصفحات والعمليات التي يستطيع الموظف استخدامها</small></div><div class="permission-list">'+perms+'</div></section>'
+   +'<section class="permission-section display-section"><div class="permission-heading"><b>إظهار وإخفاء عناصر الموظف</b><small>حدد العناصر والأزرار التي تظهر لهذا الموظف داخل التطبيق</small></div><div class="permission-list">'+uiHtml+'</div></section>'
+   +'<label class="staff-active-option"><input type="checkbox" name="active"'+(s.active!==false?' checked':'')+'><span><b>الحساب شغّال</b><small>إلغاء التحديد يوقف دخول الموظف</small></span></label>'
+   +'<p class="err" id="staffErr" role="alert"></p>'
+   +'<div class="actions"><button class="btn primary grow" type="submit">حفظ</button><button class="btn" type="button" data-act="closeModal">إلغاء</button></div></form>');
+}
+async function saveStaff(f){
+  var err=$('#staffErr'),id=f.dataset.id,old=id?S.staff[id]:null;
+  var name=f.elements.name.value.trim(),pin=f.elements.pin.value.trim();
+  if(!name){err.textContent='اكتب اسم الموظف.';return}
+  if(!old&&!pin){err.textContent='لازم رقم سري للموظف الجديد.';return}
+  if(pin&&!/^\d{4,6}$/.test(pin)){err.textContent='الرقم السري من 4 إلى 6 أرقام بس.';return}
+  if(pin&&await pinTaken(pin,id)){err.textContent='الرقم السري ده مستخدم مع موظف تاني. اختار رقم غيره.';return}
+  var role=f.elements.owner.checked?'owner':'staff';
+  var active=f.elements.active.checked;
+  var perms={};
+  PERMS.forEach(function(x){perms[x[0]]=role==='owner'||f.elements['perm_'+x[0]].checked});
+  var ui={};['receiptEye','creditLimitField','creditEdit','creditTotal','walletTotals','walletQuickButton','deleteCustomer'].forEach(function(k){ui[k]=role==='owner'?true:f.elements['ui_'+k].checked});
+  var after=Object.assign({},S.staff);
+  after[id||'_new']={role:role,active:active};
+  if(activeStaffOwners(after)<1){err.textContent='لازم يفضل مدير واحد شغّال على الأقل.';return}
+  var data={name:name,role:role,perms:perms,ui:ui,active:active,salt:old?old.salt:randHex(8),hash:old?old.hash:''};
+  if(pin){data.salt=randHex(8);data.hash=await hashPin(pin,data.salt)}
+  try{
+    if(id)await S.db.doc('staff/'+id).set(data);
+    else await S.db.collection('staff').doc().set(data);
+    if(id&&S.me&&S.me.id===id){S.staff[id]=Object.assign({},S.staff[id]||{},data);S.me={id:id,name:data.name,role:data.role,perms:data.perms,ui:data.ui};refresh()}
+    closeModal();toast('اتحفظ الموظف.');
+  }catch(e){saveErr(e)}
+}
+async function saveSetup(f){
+  var err=$('#setupErr');
+  var shop=f.elements.shop.value.trim(),name=f.elements.name.value.trim(),pin=f.elements.pin.value.trim(),pin2=f.elements.pin2.value.trim();
+  if(!shop||!name){err.textContent='اكتب اسم المحل واسم المدير.';return}
+  if(!/^\d{4,6}$/.test(pin)){err.textContent='الرقم السري من 4 إلى 6 أرقام بس.';return}
+  if(pin!==pin2){err.textContent='الرقمين مش متطابقين.';return}
+  var salt=randHex(8),hash=await hashPin(pin,salt);
+  try{
+    await S.db.doc('meta/shop').set({name:shop,createdAt:Date.now()});
+    await S.db.collection('staff').doc().set({name:name,role:'owner',perms:{tx:true,credit:true,reports:true,edit:true},active:true,salt:salt,hash:hash});
+  }catch(e){err.textContent='مقدرناش نحفظ. اتأكد إن حسابك مسموحله يكتب على الصفحة.'}
+}
+
+/* ---------- void modal ---------- */
+function voidForm(kind,day,id){
+  S.stmt=null;
+  openModal('حذف '+(kind==='tx'?'العملية':'القيد'),
+   '<form id="voidForm" class="form" data-kind="'+kind+'" data-day="'+esc(day||'')+'" data-id="'+esc(id)+'" novalidate>'
+   +'<p>سيتم حذف العملية نهائيًا من السجل والأرصدة وحساب الآجل.</p>'
+   +'<label>سبب الحذف (اختياري)<input name="reason" maxlength="120"></label>'
+   +'<div class="actions"><button class="btn danger grow" type="submit">تأكيد الحذف</button><button class="btn" type="button" data-act="closeModal">رجوع</button></div></form>');
+}
+async function saveVoid(f){
+  if(!can('deleteTx'))return toast('ليس لديك صلاحية حذف العمليات.','bad');
+  var reason=f.elements.reason.value.trim(),d=f.dataset;
+  try{
+    if(d.kind==='tx')await voidTx(d.day,d.id,reason);else await voidLedger(d.id,reason);
+    closeModal();toast('تم حذف العملية نهائيًا.');if(d.kind==='led'&&S.stmt)openStatement(S.stmt);else{S.modalKind='';S.stmt=null;refresh()}
+  }catch(e){saveErr(e)}
+}
+
+/* ---------- events ---------- */
+var ACT={closeWelcome:function(){closeWelcome()},
+  lock:function(){lock()},
+  toggleTheme:function(){toggleSiteTheme()},
+  syncNow:function(){manualSync()},
+  walletQuickTotal:function(){showWalletQuickTotal()},
+  confirmTx:function(){confirmTx()},
+  scrim:function(el,e){if(e.target===el)closeModal()},
+  closeModal:function(){closeModal()},
+  tab:function(el){S.tab=el.dataset.v;if(S.tab==='credit')S.creditFilter='all';S.feesFilled=false;refresh()},
+  kind:function(el){S.kind=el.dataset.v;S.feeManual=false;S.sig=null;showProblems([],'');refreshTx()},
+  pay:function(el){S.pay=el.dataset.v;S.sig=null;refreshTx()},
+  pad:function(el){var p=$('#pin');if(!p||p.value.length>=8)return;p.value+=el.dataset.v;$('#lockErr').textContent='';lockSilent()},
+  padBack:function(){var p=$('#pin');if(!p)return;p.value=p.value.slice(0,-1);drawDots()},
+  padGo:function(){lockGo()},
+  walletNew:function(){walletForm('')},
+  walletEdit:function(el){walletForm(el.dataset.id)},
+  deleteWallet:function(el){confirmDeleteWallet(el.dataset.id)},
+  deleteWalletConfirm:function(el){runDeleteWallet(el.dataset.id)},
+  custNew:function(){custForm('')},
+  custEdit:function(el){custForm(el.dataset.id)},
+  deleteCustomer:function(el){confirmDeleteCustomer(el.dataset.id)},
+  deleteCustomerConfirm:function(el){runDeleteCustomer(el.dataset.id)},
+  creditFilter:function(el){S.creditFilter=el.value||'all';refreshCredit()},
+  stmt:function(el){openStatement(el.dataset.id)},
+  payNew:function(el){ledgerForm(el.dataset.id,el.dataset.type)},
+  staffNew:function(){staffForm('')},
+  staffEdit:function(el){staffForm(el.dataset.id)},
+  voidTx:function(el){voidForm('tx',el.dataset.day,el.dataset.id)},
+  voidLed:function(el){voidForm('led','',el.dataset.id)},
+  range:function(el){S.range=el.dataset.v;refreshReports()},
+  addFeeTier:function(el){addFeeTier(el.dataset.v)},
+  removeFeeTier:function(el){removeFeeTier(el.dataset.v,el)},
+  exportCsv:function(){exportCsv()},
+  focusLogSearch:function(){var i=$('#logSearch');if(i)i.focus()},
+  runLogSearch:function(){var i=$('#logSearch');S.logSearch=i?i.value:'';renderTxLog()},
+  txSize:function(el){
+    var form=$('#txForm');if(!form)return;
+    var size=el.dataset.size;
+    form.classList.remove('tx-size-small','tx-size-medium','tx-size-large');
+    form.classList.add('tx-size-'+size);
+    try{localStorage.setItem('arte_cash_tx_size',size)}catch(e){}
+    root.querySelectorAll('[data-act="txSize"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.size===size))});
+  },
+  toggleTxLog:function(){
+    S.showTxLog=!S.showTxLog;
+    var card=$('#txLogCard'),button=$('#toggleTxLog');
+    if(card)card.hidden=!S.showTxLog;
+    if(button){button.textContent=S.showTxLog?'إخفاء سجل العمليات':'إظهار سجل العمليات';button.setAttribute('aria-expanded',String(S.showTxLog))}
+  },
+  openLogPrefs:function(){openLogPrefs()},
+  saveLogPrefs:function(){saveLogPrefs()},
+  txDetails:function(el){showTxDetails(el.dataset.day,el.dataset.id)},
+  printReceipt:function(el){printTxReceipt(el.dataset.day,el.dataset.id)}
+};
+root.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el)return;
+  var fn=ACT[el.dataset.act];
+  if(fn)fn(el,e);
+});
+var FORMS={txForm:submitTx,walletForm:saveWallet,ledgerForm:saveLedger,custForm:saveCust,staffForm:saveStaff,feesForm:saveFees,setupForm:saveSetup,voidForm:saveVoid,shopForm:saveShopName};
+root.addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,fn=FORMS[f.id];
+  if(fn)fn(f);
+});
+root.addEventListener('input',function(e){
+  var id=e.target.id;
+  if(id==='pin'){lockSilent();return}
+  if(id==='custQ'){S.custQ=e.target.value;refreshCredit();return}
+  if(id==='logSearch'){S.logSearch=e.target.value;return}
+  if(id==='rFrom'||id==='rTo'){S.from=$('#rFrom').value;S.to=$('#rTo').value;refreshReports();return}
+  if(e.target.closest&&e.target.closest('#feesForm')){previewFees();return}
+  if(e.target.closest&&e.target.closest('#txForm')){
+    S.sig=null;
+    if(id==='fWallet'){$('#wHint').innerHTML=wHint();renderWalletMeter()}
+    if(id==='fFee')S.feeManual=true;
+    if(id==='fAmount'||id==='fFee'||id==='fTfee')updateCalc();
+  }
+});
+root.addEventListener('change',function(e){
+  if(e.target.id==='creditFilter'){S.creditFilter=e.target.value||'all';refreshCredit();return}
+  if(e.target.closest&&e.target.closest('#feesForm'))previewFees();
+});
+root.addEventListener('keydown',function(e){
+  if(e.target.id==='pin'&&e.key==='Enter'){e.preventDefault();lockGo()}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.modalKind)closeModal()});
+setInterval(function(){if(S.screen==='app'&&!S.modalKind)scheduleRefresh();paintSyncBar()},60000);
+
+/* ---------- Supabase storage bridge ---------- */
+function offlineCacheKey(name){return 'arte_cash_cache_'+name}
+function offlineQueueRead(){try{return JSON.parse(localStorage.getItem('arte_cash_sync_queue')||'[]')}catch(e){return []}}
+function offlineQueueWrite(q){localStorage.setItem('arte_cash_sync_queue',JSON.stringify(q));S.pendingSync=q.length;paintSyncBar()}
+function readCollectionCache(name){try{return JSON.parse(localStorage.getItem(offlineCacheKey(name))||'{}')}catch(e){return {}}}
+function writeCollectionCache(name,data){try{localStorage.setItem(offlineCacheKey(name),JSON.stringify(data||{}))}catch(e){S.loadError='مساحة التخزين المحلية ممتلئة؛ لا تغلق الصفحة قبل عودة الاتصال.'}}
+function queueOffline(op){var q=offlineQueueRead();q.push(Object.assign({queuedAt:Date.now()},op));offlineQueueWrite(q)}
+function networkFailure(e){var m=String(e&&e.message||e||'').toLowerCase();return !navigator.onLine||/failed to fetch|network|fetch|timeout|timed out|load failed|offline|connection/.test(m)}
+function mergeCachedPatch(name,oldData,patch){var next=Object.assign({},oldData||{},patch||{});if(name==='days'&&patch&&patch.items&&typeof patch.items==='object')next.items=Object.assign({},(oldData&&oldData.items)||{},patch.items);return next}
+function cacheApply(name,id,op){var all=readCollectionCache(name);if(op.type==='delete')delete all[id];else if(op.type==='set')all[id]=op.data;else all[id]=mergeCachedPatch(name,all[id],op.patch||{});writeCollectionCache(name,all);
+  if(name==='meta'){if(id==='shop')S.shop=all[id]||null;if(id==='fees')S.fees=all[id]||{};if(id==='logPrefs')S.logPrefs=Object.assign({},S.logPrefs,all[id]||{})}
+  else if(name==='staff')S.staff=all;else if(name==='wallets')S.wallets=all;else if(name==='customers')S.customers=all;else if(name==='ledger')S.ledger=all;else if(name==='days')S.days=all;
+  recompute();if(S.screen==='app')scheduleRefresh();else onData();
+}
+function makeSupabaseDb(sb){
+  function snap(row,fromCache){return {exists:!!row,data:function(){return row?row.data:undefined},metadata:{fromCache:!!fromCache}}}
+  function colSnap(rows,fromCache){return {docs:(rows||[]).map(function(r){return {id:r.doc_id,data:function(){return r.data}}}),metadata:{fromCache:!!fromCache}}}
+  function doc(path){
+    var bits=path.split('/'),table=bits[0],id=bits[1];
+    return {id:id,
+      get:async function(){
+        if(!navigator.onLine){var c=readCollectionCache(table);return snap(Object.prototype.hasOwnProperty.call(c,id)?{data:c[id]}:null,true)}
+        var q=await sb.from('app_docs').select('doc_id,data').eq('collection_name',table).eq('doc_id',id).maybeSingle();
+        if(q.error){if(networkFailure(q.error)){var cc=readCollectionCache(table);return snap(Object.prototype.hasOwnProperty.call(cc,id)?{data:cc[id]}:null,true)}throw q.error}
+        var all=readCollectionCache(table);if(q.data)all[id]=q.data.data;else delete all[id];writeCollectionCache(table,all);return snap(q.data,false);
+      },
+      set:async function(data){
+        if(!navigator.onLine){cacheApply(table,id,{type:'set',data:data});queueOffline({type:'set',table:table,id:id,data:data});return}
+        var q=await sb.rpc('cashier_doc_upsert',{p_collection:table,p_id:id,p_data:data});
+        if(q.error){if(networkFailure(q.error)){cacheApply(table,id,{type:'set',data:data});queueOffline({type:'set',table:table,id:id,data:data});return}throw q.error}
+        cacheApply(table,id,{type:'set',data:data});
+      },
+      update:async function(patch){
+        if(!navigator.onLine){var c=readCollectionCache(table);if(!Object.prototype.hasOwnProperty.call(c,id))throw new Error('المستند غير موجود في النسخة المحلية. افتح الاتصال أولاً قبل تعديل هذا السجل.');cacheApply(table,id,{type:'update',patch:patch});queueOffline({type:'update',table:table,id:id,patch:patch});return}
+        var q=await sb.rpc('cashier_doc_patch',{p_collection:table,p_id:id,p_patch:patch});
+        if(q.error){if(networkFailure(q.error)){var cc=readCollectionCache(table);if(!Object.prototype.hasOwnProperty.call(cc,id))throw q.error;cacheApply(table,id,{type:'update',patch:patch});queueOffline({type:'update',table:table,id:id,patch:patch});return}throw q.error}
+        cacheApply(table,id,{type:'update',patch:patch});
+      },
+      delete:async function(){
+        if(!navigator.onLine){cacheApply(table,id,{type:'delete'});queueOffline({type:'delete',table:table,id:id});return}
+        var q=await sb.from('app_docs').delete().eq('collection_name',table).eq('doc_id',id);
+        if(q.error){if(networkFailure(q.error)){cacheApply(table,id,{type:'delete'});queueOffline({type:'delete',table:table,id:id});return}throw q.error}
+        cacheApply(table,id,{type:'delete'});
+      },
+      onSnapshot:function(cb,err){
+        var cached=readCollectionCache(table);cb(snap(Object.prototype.hasOwnProperty.call(cached,id)?{data:cached[id]}:null,true));
+        var channel=sb.channel('doc-'+table+'-'+id+'-'+Math.random());
+        channel.on('postgres_changes',{event:'*',schema:'public',table:'app_docs',filter:'collection_name=eq.'+table},function(payload){
+          if(payload.new&&payload.new.doc_id===id)doc(path).get().then(function(v){cb(v)}).catch(function(e){if(err)err(e)});
+          if(payload.eventType==='DELETE'&&payload.old&&payload.old.doc_id===id){cacheApply(table,id,{type:'delete'});cb(snap(null,false))}
+        }).subscribe();
+        if(navigator.onLine)doc(path).get().then(function(v){cb(v)}).catch(function(e){if(err)err(e)});
+        return function(){sb.removeChannel(channel)};
+      }
+    };
+  }
+  function collection(name){
+    return {
+      doc:function(id){id=id||((window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2));return doc(name+'/'+id)},
+      onSnapshot:function(cb,err){
+        var cached=readCollectionCache(name),cachedRows=Object.keys(cached).map(function(id){return {doc_id:id,data:cached[id]}});
+        cb(colSnap(cachedRows,true));
+        var channel=sb.channel('collection-'+name+'-'+Math.random());
+        async function load(){
+          var q=await sb.from('app_docs').select('doc_id,data').eq('collection_name',name);if(q.error)throw q.error;var all={};(q.data||[]).forEach(function(r){all[r.doc_id]=r.data});
+          offlineQueueRead().filter(function(op){return op.table===name}).forEach(function(op){if(op.type==='delete')delete all[op.id];else if(op.type==='set')all[op.id]=op.data;else all[op.id]=mergeCachedPatch(name,all[op.id],op.patch||{})});
+          writeCollectionCache(name,all);cb(colSnap(Object.keys(all).map(function(id){return {doc_id:id,data:all[id]}}),false));
+        }
+        channel.on('postgres_changes',{event:'*',schema:'public',table:'app_docs',filter:'collection_name=eq.'+name},function(){load().catch(function(e){if(err)err(e)})}).subscribe();
+        if(navigator.onLine)load().catch(function(e){if(err)err(e)});
+        return function(){sb.removeChannel(channel)};
+      }
+    };
+  }
+  return {doc:doc,collection:collection};
+}
+async function performQueuedWrite(sb,op){
+  if(op.type==='set'){var r=await sb.rpc('cashier_doc_upsert',{p_collection:op.table,p_id:op.id,p_data:op.data});if(r.error)throw r.error}
+  else if(op.type==='update'){var r=await sb.rpc('cashier_doc_patch',{p_collection:op.table,p_id:op.id,p_patch:op.patch});if(r.error)throw r.error;if(!r.data)throw new Error('لم يتم العثور على السجل '+op.table+'/'+op.id)}
+  else if(op.type==='delete'){var r=await sb.from('app_docs').delete().eq('collection_name',op.table).eq('doc_id',op.id);if(r.error)throw r.error}
+}
+async function manualSync(){
+  if(!navigator.onLine){toast('لا يوجد اتصال بالإنترنت؛ عملياتك محفوظة على الجهاز.','bad');paintSyncBar();return}
+  if(S.syncBusy)return;S.syncBusy=true;paintSyncBar();
+  try{var q=offlineQueueRead();while(q.length){await performQueuedWrite(window.__arteCashSupabaseClient,q[0]);q.shift();offlineQueueWrite(q)}
+    var names=['meta','staff','wallets','customers','ledger','days'];
+    for(var i=0;i<names.length;i++){var name=names[i],res=await window.__arteCashSupabaseClient.from('app_docs').select('doc_id,data').eq('collection_name',name);if(res.error)throw res.error;var all={};(res.data||[]).forEach(function(r){all[r.doc_id]=r.data});writeCollectionCache(name,all)}
+    S.shop=readCollectionCache('meta')['shop']||S.shop;S.fees=readCollectionCache('meta')['fees']||S.fees;S.logPrefs=Object.assign({},S.logPrefs,readCollectionCache('meta')['logPrefs']||{});
+    S.staff=readCollectionCache('staff');S.wallets=readCollectionCache('wallets');S.customers=readCollectionCache('customers');S.ledger=readCollectionCache('ledger');S.days=readCollectionCache('days');
+    S.lastSync=Date.now();localStorage.setItem('arte_cash_last_sync',String(S.lastSync));recompute();if(S.screen==='app')refresh();toast('تمت المزامنة مع قاعدة البيانات بنجاح.');
+  }catch(e){toast('تعذرت المزامنة: '+(e.message||'تحقق من الاتصال والصلاحيات.'),'bad')}
+  finally{S.syncBusy=false;paintSyncBar()}
+}
+
+
+/* ---------- data subscriptions (ported from the original app) ---------- */
+function mark(k){S.loaded[k]=true}
+function mapSnap(snap,target){
+  var out={};
+  (snap.docs||[]).forEach(function(d){out[d.id]=d.data()});
+  S[target]=out;
+}
+function subscribe(){
+  var db=S.db;
+  if(!db)throw new Error('Supabase database bridge is not ready.');
+  var onErr=function(e){
+    S.loadError=(e&&e.message)||String(e||'تعذر تحميل البيانات');
+    S.timeout=true;
+    if(S.screen==='loading')render();
+  };
+  db.doc('meta/shop').onSnapshot(function(s){
+    S.shop=s.exists?s.data():null;
+    mark('shop');
+    onData();
+  },onErr);
+  db.doc('meta/fees').onSnapshot(function(s){
+    S.fees=s.exists?s.data():{};
+    S.feesFilled=false;
+    onData();
+  },onErr);
+  db.doc('meta/logPrefs').onSnapshot(function(s){
+    if(s.exists)S.logPrefs=Object.assign({},S.logPrefs,s.data());
+    onData();
+  },onErr);
+  [['staff','staff'],['wallets','wallets'],['customers','customers'],['ledger','ledger'],['days','days']].forEach(function(x){
+    db.collection(x[0]).onSnapshot(function(snap){
+      mapSnap(snap,x[1]);
+      mark(x[1]);
+      onData();
+    },onErr);
+  });
+}
+
+function renderSupabaseGate(message){
+  var savedUrl=localStorage.getItem('arte_cash_sb_url')||'https://qkazwyswymfygpqdznek.supabase.co';
+  var savedKey=localStorage.getItem('arte_cash_sb_key')||'sb_publishable_7l--PY2_tzIOUy8zLu4CQg_zSb9DLct';
+  var savedEmail=localStorage.getItem('arte_cash_sb_email')||'arte.net2012@gmail.com';
+  root.innerHTML='<div class="wrap"><div class="center card" style="text-align:right;max-width:520px;margin:7vh auto 0">'
+   +'<h1>دفتر الكاشير — اتصال Supabase</h1>'
+   +'<p class="muted">أدخل بيانات مشروعك وحساب Supabase. بعد الاتصال هتظهر شاشة PIN الأصلية للموظفين.</p>'
+   +'<form id="supabaseLogin" class="form" novalidate>'
+   +'<label>رابط المشروع<input name="url" type="url" value="'+esc(savedUrl)+'" required></label>'
+   +'<label>مفتاح Publishable أو anon<input name="key" type="text" autocomplete="off" value="'+esc(savedKey)+'" required></label>'
+   +'<label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" value="'+esc(savedEmail)+'" required></label>'
+   +'<label>كلمة مرور حساب Supabase<input name="password" type="password" autocomplete="current-password" required></label>'
+   +'<p class="err" id="sbErr" role="alert">'+(message||'')+'</p>'
+   +'<button class="btn primary big" type="submit">اتصال</button></form>'
+   +'<p class="hint">استخدم حساب المالك فقط لتسجيل الدخول إلى Supabase. الموظفون يدخلون بأرقام PIN من داخل التطبيق.</p>'
+   +'</div></div>';
+}
+async function connectSupabase(f){
+  var err=$('#sbErr'),url=f.elements.url.value.trim().replace(/\/+$/,''),key=f.elements.key.value.trim();
+  var email=f.elements.email.value.trim(),password=f.elements.password.value;
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key||!email||!password){err.textContent='راجع رابط المشروع والمفتاح والبريد وكلمة المرور.';return}
+  try{
+    var sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage}});
+    var auth=await sb.auth.signInWithPassword({email:email,password:password});
+    if(auth.error)throw auth.error;
+    localStorage.setItem('arte_cash_sb_url',url);
+    localStorage.setItem('arte_cash_sb_key',key);
+    localStorage.setItem('arte_cash_sb_email',email);
+    await startSupabase(sb);
+  }catch(e){err.textContent='فشل الاتصال: '+(e.message||'راجع بيانات الدخول وإعدادات Supabase.')}
+}
+async function startSupabase(sb){
+  S.screen='loading';S.noDb=false;window.__arteCashSupabaseClient=sb;S.db=makeSupabaseDb(sb);render();
+  var session=await sb.auth.getSession();
+  if(!session.data.session){if(localStorage.getItem('arte_cash_owner_verified')==='1'){S.offlineMode=true;subscribe();return}renderSupabaseGate('سجّل الدخول بحساب Supabase أول مرة مع اتصال بالإنترنت.');return}
+  var claim;try{claim=await sb.rpc('cashier_claim_owner')}catch(e){if(networkFailure(e)&&localStorage.getItem('arte_cash_owner_verified')==='1'){S.offlineMode=true;subscribe();return}throw e}
+  if(claim.error){
+    if(networkFailure(claim.error)&&localStorage.getItem('arte_cash_owner_verified')==='1'){S.offlineMode=true;subscribe();return}
+    S.db=null;S.noDb=true;S.screen='nodb';renderSupabaseGate('تعذر التحقق من صلاحية المالك: '+(claim.error.message||'خطأ غير معروف'));return;
+  }
+  if(claim.data===false){
+    await sb.auth.signOut();
+    renderSupabaseGate('الحساب ده مش حساب مالك الدفتر. استخدم أول حساب سجّل الدخول بعد إعداد قاعدة البيانات.');
+    return;
+  }
+  if(claim.data!==true){
+    S.db=null;S.noDb=true;S.screen='nodb';
+    renderSupabaseGate('لم يتم تأكيد صلاحية المالك. الجلسة محفوظة؛ أعد تحميل الصفحة وحاول مرة أخرى.');
+    return;
+  }
+  localStorage.setItem('arte_cash_owner_verified','1');
+  S.offlineMode=false;
+  sb.auth.onAuthStateChange(function(event){
+    if(event==='SIGNED_OUT'){S.db=null;S.noDb=true;S.screen='nodb';renderSupabaseGate('انتهت الجلسة. سجّل الدخول مرة أخرى.')}
+  });
+  setTimeout(function(){if(!ready()){S.timeout=true;if(S.screen==='loading')render()}},30000);
+  subscribe();
+}
+root.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='supabaseLogin'){e.preventDefault();connectSupabase(e.target)}
+});
+window.addEventListener('online',function(){if(window.__arteCashSupabaseClient){manualSync();}});
+window.addEventListener('offline',function(){paintSyncBar();});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('SW registration failed',e)})})}
+(async function(){
+  root.innerHTML='<div class="center card"><h1>جاري تجهيز الاتصال…</h1></div>';
+  if(!window.supabase){renderSupabaseGate('تعذر تحميل مكتبة الاتصال. لو دي أول مرة افتح الموقع بالإنترنت؛ بعد أول فتح هتقدر تستخدم النسخة المحفوظة دون اتصال.');return}
+  var url=localStorage.getItem('arte_cash_sb_url')||'https://qkazwyswymfygpqdznek.supabase.co',key=localStorage.getItem('arte_cash_sb_key')||'sb_publishable_7l--PY2_tzIOUy8zLu4CQg_zSb9DLct';
+  localStorage.setItem('arte_cash_sb_url',url);
+  localStorage.setItem('arte_cash_sb_key',key);
+  if(!url||!key){renderSupabaseGate('أدخل بيانات Supabase لأول مرة.');return}
+  try{
+    var sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage}});
+    var session=await sb.auth.getSession();
+    if(!session.data.session){renderSupabaseGate('الجلسة غير موجودة. أدخل بيانات الدخول.');return}
+    await startSupabase(sb);
+  }catch(e){renderSupabaseGate('تعذر الاتصال: '+(e.message||''))}
+})();
+
+})();
+</script>
+
+<style id="dark-theme-reference-final">
+/* Dark palette and control states based on the supplied KashX reference screenshot.
+   This block is deliberately last so it wins over the app's original light/dark rules. */
+:root[data-theme="dark"]{
+  --bg:#030719;
+  --surface:#10192d;
+  --surface2:#18243a;
+  --line:#293650;
+  --fg:#f0f4fc;
+  --muted:#9aa8c0;
+  --accent:#22c6b2;
+  --accent-fg:#041a1b;
+  --accent-soft:#183b48;
+  --good:#48df9a;
+  --good-bg:#103a31;
+  --out:#a9a4ff;
+  --out-bg:#282b55;
+  --warn:#f3c65e;
+  --warn-bg:#3b321f;
+  --bad:#ff7f8b;
+  --bad-bg:#40222f;
+  --g1:#087f80;
+  --g2:#4149bd;
+  --t1:#123c3a;
+  --t2:#292b53;
+  --t3:#3a321f;
+  --t4:#402331;
+  --shadow:0 8px 24px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root{background:var(--bg)!important;color:var(--fg)!important}
+:root[data-theme="dark"] .wrap{background:transparent!important}
+:root[data-theme="dark"] .top{
+  background:linear-gradient(110deg,#087e79,#4148b7)!important;
+  border-color:#26395b!important;color:#fff!important;
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .tile,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .calc,
+:root[data-theme="dark"] .wallet-meter,
+:root[data-theme="dark"] .whint{
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+  color:var(--fg)!important;
+  box-shadow:var(--shadow)!important;
+}
+:root[data-theme="dark"] .card{border-radius:15px}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{
+  background:#0b1427!important;
+  border-color:#30415b!important;
+  color:var(--fg)!important;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#8190a9!important}
+:root[data-theme="dark"] .hint,
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] label{color:var(--muted)}
+:root[data-theme="dark"] .btn:not(.primary):not(.danger){
+  background:#111c31!important;border-color:#2a3a55!important;color:var(--fg)!important;
+}
+:root[data-theme="dark"] .btn.primary,
+:root[data-theme="dark"] button.primary{
+  background:linear-gradient(110deg,#087e79,#4148b7)!important;color:#fff!important;border:0!important;
+}
+:root[data-theme="dark"] #nav .tab{
+  background:#101a2e!important;border-color:#293650!important;color:#c1cce0!important;
+}
+:root[data-theme="dark"] #nav .tab[aria-selected="true"]{
+  background:linear-gradient(110deg,#087e79,#4148b7)!important;color:#fff!important;border-color:transparent!important;
+}
+/* Clearly visible size choices: small / medium / large. */
+:root[data-theme="dark"] .tx-size-tools{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  gap:6px!important;padding:5px!important;border-radius:12px!important;
+  background:#0a1326!important;border:1px solid #35445f!important;
+}
+:root[data-theme="dark"] .tx-size-tools button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:48px!important;min-height:34px!important;padding:6px 10px!important;
+  border:1px solid #3a4a66!important;border-radius:9px!important;
+  background:#18243a!important;color:#dce5f5!important;
+  font-size:13px!important;font-weight:700!important;opacity:1!important;
+}
+:root[data-theme="dark"] .tx-size-tools button[aria-pressed="true"]{
+  background:#52627d!important;border:1px solid #8294b5!important;
+  color:#fff!important;box-shadow:0 0 0 2px rgba(115,145,190,.18)!important;
+}
+/* Operation type: selected withdrawal is green, selected deposit is red, both high contrast. */
+:root[data-theme="dark"] #kindSeg{gap:8px!important}
+:root[data-theme="dark"] #kindSeg button{
+  min-height:50px!important;border:1px solid #34445f!important;
+  border-radius:12px!important;background:#111c31!important;
+  color:#c4cee0!important;font-weight:800!important;
+}
+:root[data-theme="dark"] #kindSeg button[aria-pressed="true"][data-v="withdraw"]{
+  background:#174b3b!important;color:#69edaa!important;
+  border:2px solid #36ce8a!important;box-shadow:0 0 0 2px rgba(54,206,138,.16)!important;
+}
+:root[data-theme="dark"] #kindSeg button[aria-pressed="true"][data-v="deposit"]{
+  background:#4a2632!important;color:#ff9aa2!important;
+  border:2px solid #f06c7b!important;box-shadow:0 0 0 2px rgba(240,108,123,.16)!important;
+}
+/* Cash / credit selector uses the same clearly selected pill treatment as the reference. */
+:root[data-theme="dark"] #paySeg{
+  display:flex!important;gap:5px!important;padding:5px!important;
+  border:1px solid #2a3954!important;border-radius:13px!important;background:#091226!important;
+}
+:root[data-theme="dark"] #paySeg button{
+  min-height:43px!important;border:1px solid transparent!important;
+  border-radius:10px!important;background:transparent!important;
+  color:#aebbd1!important;font-weight:800!important;
+}
+:root[data-theme="dark"] #paySeg button[aria-pressed="true"],
+:root[data-theme="dark"] #paySeg button.active{
+  background:#52627d!important;border-color:#7185a7!important;
+  color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+}
+:root[data-theme="dark"] .seg:not(#kindSeg):not(#paySeg){
+  background:#091226!important;border:1px solid #2a3954!important;
+}
+:root[data-theme="dark"] .seg:not(#kindSeg):not(#paySeg) button{
+  background:transparent!important;color:#aebbd1!important;border:1px solid transparent!important;
+}
+:root[data-theme="dark"] .seg:not(#kindSeg):not(#paySeg) button[aria-pressed="true"]{
+  background:#52627d!important;color:#fff!important;border-color:#7185a7!important;
+}
+:root[data-theme="dark"] .progress,
+:root[data-theme="dark"] .bar{background:#24334b!important}
+:root[data-theme="dark"] .progress>span,
+:root[data-theme="dark"] .bar>span{background:linear-gradient(90deg,#0d9a76,#35d28d)!important}
+:root[data-theme="dark"] .top #who{color:#f4d98b!important}
+:root[data-theme="dark"] .top .theme-toggle-btn{background:#17243a!important;color:#f6d77b!important;border-color:#435878!important}
+@media(max-width:420px){
+  :root[data-theme="dark"] .tx-size-tools button{min-width:42px!important;padding:5px 7px!important;font-size:12px!important}
+}
+</style>
+
+
+<style id="final-credit-colors-and-tx-header">
+/* Desktop transaction heading: title stays at the far right, size controls at the far left. */
+@media(min-width:821px){
+  #p-tx #txForm .tx-form-head{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:100%!important;
+    gap:12px!important;
+  }
+  #p-tx #txForm .tx-form-head h2{
+    order:1!important;
+    margin-inline-start:auto!important;
+    text-align:right!important;
+    flex:0 0 auto!important;
+  }
+  #p-tx #txForm .tx-form-head .tx-size-tools{
+    order:2!important;
+    margin-inline-end:auto!important;
+    justify-content:flex-start!important;
+    flex:0 0 auto!important;
+  }
+}
+/* Make cash and credit choices unmistakable in dark mode. */
+:root[data-theme="dark"] #paySeg{
+  display:flex!important;
+  gap:7px!important;
+  padding:5px!important;
+  border:1px solid #2d3d59!important;
+  border-radius:13px!important;
+  background:#080f20!important;
+}
+:root[data-theme="dark"] #paySeg button{
+  flex:1 1 0!important;
+  min-height:46px!important;
+  border:1.5px solid #354762!important;
+  border-radius:10px!important;
+  background:#142039!important;
+  color:#d3dced!important;
+  font-weight:800!important;
+  opacity:1!important;
+  box-shadow:none!important;
+}
+/* Cash = green; credit = warm amber, with strong selected-state contrast. */
+:root[data-theme="dark"] #paySeg button[data-v="cash"][aria-pressed="true"]{
+  background:#164b3a!important;
+  color:#7df0b1!important;
+  border:2px solid #35d58e!important;
+  box-shadow:0 0 0 2px rgba(53,213,142,.16)!important;
+}
+:root[data-theme="dark"] #paySeg button[data-v="credit"][aria-pressed="true"]{
+  background:#51401e!important;
+  color:#ffdc82!important;
+  border:2px solid #e6b84e!important;
+  box-shadow:0 0 0 2px rgba(230,184,78,.16)!important;
+}
+:root[data-theme="dark"] #paySeg button:focus-visible{
+  outline:3px solid rgba(135,165,220,.5)!important;
+  outline-offset:2px!important;
+}
+</style>
+
+
+<style id="actual-final-transaction-fixes">
+/* Keep the transaction title at the far right and size selector at the far left,
+   including Android browsers using desktop-site mode with a narrow CSS viewport. */
+#p-tx #txForm .tx-form-head{
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  gap:8px!important;
+}
+#p-tx #txForm .tx-form-head h2{
+  order:1!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+#p-tx #txForm .tx-form-head .tx-size-tools{
+  order:2!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  margin:0 auto 0 0!important;
+  justify-content:flex-start!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+/* High-contrast selected states for the cash / credit choice in dark mode. */
+:root[data-theme="dark"] #paySeg{
+  display:flex!important;
+  flex-direction:row!important;
+  gap:7px!important;
+  padding:5px!important;
+  border:1px solid #354764!important;
+  border-radius:12px!important;
+  background:#080f20!important;
+}
+:root[data-theme="dark"] #paySeg > button{
+  flex:1 1 50%!important;
+  min-height:46px!important;
+  padding:9px 12px!important;
+  border:2px solid #3b4c68!important;
+  border-radius:10px!important;
+  background:#17243b!important;
+  color:#dce6f6!important;
+  font-weight:800!important;
+  opacity:1!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] #paySeg > button[data-v="cash"][aria-pressed="true"]{
+  background:#164b39!important;
+  color:#8af2b8!important;
+  border-color:#36d995!important;
+  box-shadow:inset 0 0 0 1px rgba(138,242,184,.12),0 0 0 2px rgba(54,217,149,.14)!important;
+}
+:root[data-theme="dark"] #paySeg > button[data-v="credit"][aria-pressed="true"]{
+  background:#51401f!important;
+  color:#ffe08b!important;
+  border-color:#edbd50!important;
+  box-shadow:inset 0 0 0 1px rgba(255,224,139,.12),0 0 0 2px rgba(237,189,80,.14)!important;
+}
+:root[data-theme="dark"] #paySeg > button:focus-visible{
+  outline:3px solid #8ba8d6!important;
+  outline-offset:2px!important;
+}
+@media(max-width:420px){
+  #p-tx #txForm .tx-form-head{gap:5px!important}
+  #p-tx #txForm .tx-form-head h2{font-size:14px!important}
+  #p-tx #txForm .tx-size-tools{gap:3px!important;padding:3px!important}
+  #p-tx #txForm .tx-size-tools button{min-width:0!important;padding:5px 6px!important;font-size:11px!important}
+}
+</style>
+
+
+<style id="dark-ledger-pay-and-desktop-only-size-controls">
+/* The size selector belongs to desktop layout only. Keep it hidden on phones,
+   even when the dark-theme rules elsewhere style its buttons. */
+#p-tx #txForm .tx-form-head .tx-size-tools{display:none!important}
+@media(min-width:821px){
+  #p-tx #txForm .tx-form-head .tx-size-tools{
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    flex:0 0 auto!important;
+    margin-inline-end:auto!important;
+    justify-content:flex-start!important;
+  }
+  #p-tx #txForm .tx-form-head{
+    display:flex!important;
+    flex-direction:row!important;
+    direction:rtl!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+  }
+  #p-tx #txForm .tx-form-head h2{
+    order:1!important;
+    margin:0!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+  }
+}
+/* Restore the distinctive red "دفع" and green "استلام" actions in dark-mode debt ledger. */
+:root[data-theme="dark"] #modalHost .ledger-pay,
+:root[data-theme="dark"] .modal .ledger-pay,
+:root[data-theme="dark"] button.ledger-pay{
+  background:#b83243!important;
+  background-image:linear-gradient(135deg,#a9273a,#d44755)!important;
+  border:1px solid #ef6876!important;
+  color:#fff!important;
+  opacity:1!important;
+  box-shadow:0 3px 10px rgba(185,42,61,.24)!important;
+}
+:root[data-theme="dark"] #modalHost .ledger-receive,
+:root[data-theme="dark"] .modal .ledger-receive,
+:root[data-theme="dark"] button.ledger-receive{
+  background:#147b50!important;
+  background-image:linear-gradient(135deg,#11764d,#1c9b68)!important;
+  border:1px solid #39c88b!important;
+  color:#fff!important;
+  opacity:1!important;
+  box-shadow:0 3px 10px rgba(20,123,80,.22)!important;
+}
+</style>
+
+
+<style id="force-desktop-size-tools-left">
+/* Desktop-only two-column header: title in the right RTL column, size controls in the left column. */
+@media (min-width:821px){
+  #p-tx #txForm .tx-form-head{
+    display:grid!important;
+    grid-template-columns:max-content minmax(0,1fr)!important;
+    grid-template-rows:auto!important;
+    direction:rtl!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:8px!important;
+    text-align:initial!important;
+  }
+  #p-tx #txForm .tx-form-head > h2{
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:end!important;
+    align-self:center!important;
+    width:auto!important;
+    margin:0!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+    transform:none!important;
+  }
+  #p-tx #txForm .tx-form-head > .tx-size-tools{
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:start!important;
+    align-self:center!important;
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:3px!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+}
+@media (max-width:820px){
+  #p-tx #txForm .tx-form-head > .tx-size-tools{display:none!important}
+}
+</style>
+
+
+<style id="pin-size-controls-to-physical-left">
+@media (min-width:821px){
+  /* Use physical left/right positioning so RTL flex/grid alignment cannot pull the controls inward. */
+  #p-tx #txForm .tx-form-head{
+    position:relative!important;
+    display:flex!important;
+    direction:rtl!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    min-height:40px!important;
+    box-sizing:border-box!important;
+    padding:0!important;
+  }
+  #p-tx #txForm .tx-form-head > h2{
+    display:block!important;
+    position:static!important;
+    order:1!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+  }
+  #p-tx #txForm .tx-form-head > .tx-size-tools{
+    position:absolute!important;
+    left:0!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    z-index:2!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:max-content!important;
+    max-width:48%!important;
+    margin:0!important;
+  }
+}
+@media (max-width:820px){
+  #p-tx #txForm .tx-form-head > .tx-size-tools{display:none!important}
+}
+</style>
+
+
+
+<style id="desktop-wallet-number-fit">
+/* Desktop only: wallet selector follows the selected transaction-form size. */
+@media (min-width:821px){
+  #p-tx #txForm label:has(> #fWallet){
+    max-width:100%!important;
+    align-self:center!important;
+    transition:width .18s ease;
+  }
+  #p-tx #txForm.tx-size-small label:has(> #fWallet){
+    width:max-content!important;
+  }
+  #p-tx #txForm.tx-size-medium label:has(> #fWallet){
+    width:65%!important;
+  }
+  #p-tx #txForm.tx-size-large label:has(> #fWallet){
+    width:85%!important;
+  }
+  #p-tx #txForm #fWallet{
+    display:block!important;
+    width:100%!important;
+    min-width:180px!important;
+    max-width:100%!important;
+  }
+}
+</style>
+</body></html>
